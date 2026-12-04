@@ -31,7 +31,8 @@
     "references",
     "SKILL.md",
     "dsh",
-    "data"
+    "data",
+    "tools"
   ],
   "scripts": {
     "test": "node --test",
@@ -40,6 +41,7 @@
     "lint:structure": "node scripts/check-structure.js",
     "format:check": "prettier --check package.json .prettierrc eslint.config.js .github/workflows/ci.yml .github/workflows/release.yml",
     "pack": "node scripts/pack.js",
+    "pack:workbuddy": "node scripts/build-workbuddy-skill.js",
     "release": "node scripts/release.js",
     "prepublishOnly": "npm test",
     "build:dsh": "node scripts/build-dsh-bundle.js",

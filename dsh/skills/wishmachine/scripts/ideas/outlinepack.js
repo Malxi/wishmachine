@@ -10,8 +10,8 @@ function resolveVolumePlan(plot, options) {
   const volumes = clampNumber(options.volumes, 1, 10, 1);
   const rawChaptersPerVolume = Number(options.chaptersPerVolume);
   const chaptersPerVolume = Number.isFinite(rawChaptersPerVolume) && rawChaptersPerVolume > 0
-    ? clampNumber(rawChaptersPerVolume, 3, 60, 10)
-    : clampNumber(options.chapters, 3, 60, 10);
+    ? clampNumber(rawChaptersPerVolume, 1, 60, 10)
+    : clampNumber(options.chapters, 1, 60, 10);
   return { volumes, chaptersPerVolume, storylines: (plot.storylines || [plot.storyline]).filter(Boolean) };
 }
 

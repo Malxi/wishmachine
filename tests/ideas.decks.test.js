@@ -39,6 +39,53 @@ test('worldpack bundles premise, resources and scenarios', () => {
   assert.ok(pack.results[0].graph.entities.find((entity) => entity.type === 'character').prompt);
 });
 
+test('every genre draws unique worldpack premises up to its pack count', () => {
+  for (const genre of ['科幻', '悬疑', '历史', '言情', '修仙', '都市']) {
+    const draw = drawCached({ type: 'worldpack', genre, count: 10, seed: 42 });
+    assert.ok(draw.results.length > 0, `${genre} should have worldpacks`);
+    assert.equal(
+      new Set(draw.results.map((pack) => pack.premise.title)).size,
+      draw.results.length,
+      `${genre} worldpacks must not duplicate premises`,
+    );
+  }
+});
+
+test('sci-fi worldpack pool can fill ten distinct premises', () => {
+  const draw = drawCached({ type: 'worldpack', genre: '科幻', count: 10, seed: 20261118 });
+  assert.equal(draw.results.length, 10);
+  assert.equal(new Set(draw.results.map((pack) => pack.premise.title)).size, 10);
+});
+
+test('plotpack warns when requested count exceeds unique worldpack premises', () => {
+  const draw = drawCached({ type: 'plotpack', genre: '悬疑', count: 10, seed: 20261118 });
+  assert.equal(draw.results.length, 10);
+  const warning = draw.meta.warning_details.find((item) => item.code === 'plotpack.premise_reused');
+  assert.ok(warning);
+  assert.equal(warning.requested, 10);
+  assert.ok(warning.available < warning.requested);
+});
+
+test('plotpack varies scenario beats when a premise has to repeat', () => {
+  const draw = drawCached({ type: 'plotpack', genre: '悬疑', count: 10, seed: 42 });
+  const groups = new Map();
+  for (const plot of draw.results) {
+    const list = groups.get(plot.premise.title) || [];
+    list.push(plot);
+    groups.set(plot.premise.title, list);
+  }
+  for (const [premise, plots] of groups) {
+    assert.ok(new Set(plots.map((plot) => plot.beats[1].beat)).size > 1, premise);
+  }
+});
+
+test('plotpack uses each available worldpack premise once when the pool is large enough', () => {
+  const draw = drawCached({ type: 'plotpack', genre: '科幻', count: 10, seed: 20261118 });
+  assert.equal(draw.results.length, 10);
+  assert.equal(new Set(draw.results.map((plot) => plot.premise.title)).size, 10);
+  assert.equal(draw.meta.warning_details.filter((warning) => warning.code === 'plotpack.premise_reused').length, 0);
+});
+
 test('plotpack combines worldpack, cast relations and chapter beats', () => {
   const draw = drawCached({ type: 'plotpack', genre: '悬疑', count: 1, seed: 42 });
   assert.equal(draw.meta.deck, 'suspense');

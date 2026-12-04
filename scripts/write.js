@@ -238,7 +238,7 @@ function candidateStats(section, candidate) {  if (section !== 'chapter') return
   return {
     cjk: (text.match(/[\u3400-\u9fff]/g) || []).length,
     chars: [...text].length,
-    paragraphs: text.split(/\n\s*\n/).filter(Boolean).length,
+    paragraphs: text.split(/\n\s*\n/).map((paragraph) => paragraph.trim()).filter((paragraph) => paragraph && !paragraph.startsWith('#') && /[\u3400-\u9fff]/.test(paragraph)).length, // prose blocks only; matches review numbering
   };
 }
 

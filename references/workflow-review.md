@@ -15,7 +15,20 @@ node scripts/wishmachine.js check --dir my-book --profile style --target chapter
 blocking（high/critical）时这些命令退出码为 2；先修 blocking，再看 medium/low。
 `--profile style` 只报 low/medium，但全书漂移、重复短语与逐章指标仍值得单独看。
 
-## 2. 编辑性审查
+## 2. 章节冷读审稿
+
+正文写完先过 [pass-review.md](pass-review.md) 的六类问题。工具只负责出包/收包，不调模型：
+
+```bash
+node scripts/wishmachine.js book review --dir my-book --id P1-V1-C1 --prompt
+# 把返回 JSON 的 prompt 字段交给新上下文/独立子 agent；报告写到 .review/P1-V1-C1.report.json
+node scripts/wishmachine.js book review --dir my-book --id P1-V1-C1 --check .review/P1-V1-C1.report.json
+```
+
+报告里的 `chapter` 必须匹配当前章节；`quote` 至少 4 个字，且必须出现在 `paragraph` 指定段落里，
+否则按编造拒绝。有 `confirmed` 时退出码 2，只有 `suspicious` 时退出 0。
+
+## 3. 编辑性审查
 
 确定性检查不判断设定和情节好坏。读清单与真实 artifact：
 
@@ -30,7 +43,7 @@ node scripts/wishmachine.js book read outline --dir my-book --view index
 cast 功能、资源稀缺、主题与术语；outline 看全局弧线、章节功能、事件因果、角色能动性、
 谜题纪律、连续性、节奏与可扩展性。正文则直接读章节，别只看分数。
 
-## 3. 报告
+## 4. 报告
 
 分开写：
 

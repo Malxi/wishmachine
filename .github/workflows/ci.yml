@@ -41,15 +41,23 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run pack
+      - run: npm run pack:workbuddy
       - name: Verify packaged layout
         run: |
           set -euo pipefail
           version="$(node -p "require('./package.json').version")"
           normal="dist/wishmachine-skill-v${version}.zip"
           flat="dist/wishmachine-skill-flat-v${version}.zip"
+          workbuddy="dist/workbuddy/wishmachine-workbuddy-v${version}.zip"
+          workbuddy_flat="dist/workbuddy/wishmachine-workbuddy-flat-v${version}.zip"
           test -f "$normal"
           test -f "$flat"
+          test -f "$workbuddy"
+          test -f "$workbuddy_flat"
           unzip -l "$normal" | grep -q 'wishmachine/SKILL.md'
           unzip -l "$normal" | grep -q 'wishmachine/scripts/package.json'
           unzip -l "$flat" | grep -q '^ *[0-9].* SKILL.md$'
           unzip -l "$flat" | grep -q '^ *[0-9].* scripts/package.json$'
+          # WorkBuddy accepts at most root/<dir>/<file>.
+          unzip -Z1 "$workbuddy" | awk -F/ 'NF > 3 { exit 1 }'
+          unzip -Z1 "$workbuddy_flat" | awk -F/ 'NF > 2 { exit 1 }'

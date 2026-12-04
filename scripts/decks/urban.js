@@ -53,6 +53,8 @@ const URBAN = {
   packs: [
     { theme: 'urban-traffic', premise: '流量合同：直播间的卖身契', engine: '平台算法引擎', resources: ['流量合同', '信用分'], scenarios: ['热搜第一', '直播事故'], storylines: ['账号与人格', '租房与尊严'], location: '直播间', faction: '平台', equipment: '直播灯' },
     { theme: 'urban-office', premise: '竞业协议：离职后的三年', engine: '竞业协议引擎', resources: ['竞业补偿金', '家族股权'], scenarios: ['裁员名单', '婚礼请柬'], storylines: ['离职与竞业', '家族与股权'], location: '写字楼', faction: '家族委员会', equipment: '工牌' },
+    { theme: 'urban-family', premise: '家族信托：谁有资格姓这个姓', engine: '家族信托引擎', resources: ['家族股权', '信用分'], scenarios: ['婚礼请柬', '热搜第一'], storylines: ['家族与股权', '账号与人格'], location: '婚礼酒店', faction: '家族委员会', equipment: '合同副本' },
+    { theme: 'urban-rent', premise: '租房算法：信用分决定门牌', engine: '租房信用引擎', resources: ['信用分', '竞业补偿金'], scenarios: ['直播事故', '热搜第一'], storylines: ['租房与尊严', '离职与竞业'], location: '城中村', faction: '租客互助会', equipment: '合同副本' },
   ],
 };
 

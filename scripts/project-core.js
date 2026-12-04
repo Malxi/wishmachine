@@ -8,7 +8,7 @@ import {
   ensureDir, nowIso, positiveInt, readJson, resolveProjectDir, writeJsonAtomic, writeTextAtomic,
 } from './util.js';
 import { checkProject } from './schema.js';
-import { finding } from './rules/finding.js';
+import { finding, scoreFor, SEVERITY_RANK } from './rules/finding.js';
 import { styleAudit } from './rules/style/index.js';
 import {
   configFile, outlineFile, outlineMarkdownFile, projectPath, renderOutlineMarkdown,
@@ -152,18 +152,35 @@ function statusChapters(project) {
 }
 
 function missingArtifactTarget(target, id, message, options = {}) {
-  const { suggestion = '', severity = 'medium', ruleId = '' } = options;
-  const item = finding(ruleId || `artifact.${target}.missing`, severity, message, id || target, suggestion);
-  const critical = severity === 'critical';
-  const high = severity === 'high';
+  const {
+    suggestion = '', severity = 'medium', ruleId = '', ignoreRules = [], minSeverity = '',
+  } = options;
+  const rule = ruleId || `artifact.${target}.missing`;
+  const item = finding(rule, severity, message, id || target, suggestion);
+  // These synthetic targets are built outside checkProject, so audit's --ignore/--min-severity
+  // filters have to be applied here too; otherwise an ignored rule still inflates the summary.
+  if (new Set(ignoreRules || []).has(rule)) {
+    return {
+      target,
+      id: id || undefined,
+      ok: true,
+      blocking: false,
+      score: 100,
+      summary: { total: 0, critical: 0, high: 0, medium: 0, low: 0, ignored_findings: 1, ignored_rules: { [rule]: 1 } },
+      findings: [],
+    };
+  }
+  const summary = { total: 1, critical: 0, high: 0, medium: 0, low: 0, ignored_findings: 0, ignored_rules: {} };
+  summary[severity] = 1;
+  const visible = !minSeverity || SEVERITY_RANK[severity] <= SEVERITY_RANK[minSeverity];
   return {
     target,
     id: id || undefined,
     ok: false,
-    blocking: critical || high,
-    score: 0,
-    summary: { total: 1, critical: critical ? 1 : 0, high: high ? 1 : 0, medium: severity === 'medium' ? 1 : 0, low: severity === 'low' ? 1 : 0, ignored_findings: 0, ignored_rules: {} },
-    findings: [item],
+    blocking: severity === 'critical' || severity === 'high',
+    score: scoreFor(summary),
+    summary,
+    findings: visible ? [item] : [],
   };
 }
 
@@ -183,6 +200,8 @@ function collectAuditTargets(project, options) {
     targets.push(missingArtifactTarget('setup', '', 'story/setup/story_setup.json is missing (project is still empty)', {
       suggestion: 'planned-but-absent is reported, not blocking: write it with "wishmachine book write setup --from-idea <saved-id> --apply"',
       ruleId: 'quality.setup.unwritten',
+      ignoreRules: options.ignoreRules,
+      minSeverity: options.minSeverity,
     }));
   }
   if (fs.existsSync(outlineFile(project.dir))) add('outline');
@@ -190,6 +209,8 @@ function collectAuditTargets(project, options) {
     targets.push(missingArtifactTarget('outline', '', 'story/compose/outline.json is missing (project is still empty)', {
       suggestion: 'planned-but-absent is reported, not blocking: write it with "wishmachine book write outline --from-idea <saved-id> --apply"',
       ruleId: 'quality.outline.unwritten',
+      ignoreRules: options.ignoreRules,
+      minSeverity: options.minSeverity,
     }));
   }
   for (const name of fs.existsSync(projectPath(project.dir, 'craft')) ? fs.readdirSync(projectPath(project.dir, 'craft')).filter((item) => item.endsWith('.json')).sort() : []) {
@@ -219,6 +240,8 @@ function collectAuditTargets(project, options) {
           : `write chapters/${chapter.id}.md when the draft is ready, then import it with "wishmachine book write chapter --dir ${project.dir} --id ${chapter.id} --apply"`,
         severity: lost ? 'critical' : 'medium',
         ruleId: lost ? 'artifact.chapter.missing' : 'quality.chapter.unwritten',
+        ignoreRules: options.ignoreRules,
+        minSeverity: options.minSeverity,
       }));
   }
   return targets;

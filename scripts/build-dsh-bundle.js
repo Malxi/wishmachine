@@ -6,7 +6,7 @@
 // A DSH bundle is a package whose package.json declares dsh.bundle.patch; the
 // patch inserts a Host plugin that registers the wishmachine skill provider.
 // This script keeps the bundle self-contained (pnpm installs only dsh/ plus its
-// files): it copies SKILL.md, scripts/, references/ and data/ into
+// files): it copies SKILL.md, scripts/, references/, data/ and tools/ into
 // dsh/skills/wishmachine/, regenerates dsh/skill-meta.js, syncs versions and
 // rebuilds the plugin-market index that offers the Git source.
 //
@@ -26,6 +26,7 @@ const DEV_ONLY = new Set([
   'check-structure.js',
   'skill-manifest.js',
   'build-dsh-bundle.js',
+  'build-workbuddy-skill.js',
 ]);
 const GIT_URL = 'https://github.com/Malxi/wishmachine.git';
 const REPO_URL = 'https://github.com/Malxi/wishmachine';
@@ -130,6 +131,7 @@ export function planBundle(options = {}) {
   files.set('dsh/skills/wishmachine/SKILL.md', skillText);
   copySourceTree(files, path.join(root, 'references'), 'dsh/skills/wishmachine/references');
   copySourceTree(files, path.join(root, 'data'), 'dsh/skills/wishmachine/data');
+  copySourceTree(files, path.join(root, 'tools'), 'dsh/skills/wishmachine/tools');
   copySourceTree(files, path.join(root, 'scripts'), 'dsh/skills/wishmachine/scripts', (relative) => {
     if (relative === 'package.json') return false;
     return !DEV_ONLY.has(relative);

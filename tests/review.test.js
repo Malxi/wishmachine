@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { initProject, loadProject } from '../scripts/project.js';
+import { initProject, loadProject, writeArtifact } from '../scripts/project.js';
 import { chapterFile } from '../scripts/paths.js';
 import { CATEGORIES, buildReviewPacket, reviewPrompt, validateReviewReport } from '../scripts/review.js';
 
@@ -39,6 +39,15 @@ test('review packet 带六类问题、字数和确定性线索', () => {
   assert.ok(Array.isArray(packet.leads.paragraph_ends));
   assert.ok(packet.leads.paragraph_ends.length >= 4);
   assert.ok(packet.contract.rules.some((rule) => rule.includes('逐字出现')));
+});
+
+test('chapter write stats and review packet use the same paragraph numbering', () => {
+  const project = makeProject();
+  const packet = buildReviewPacket(project, { chapterId: 'P1-V1-C1' });
+  const dry = writeArtifact(project, {
+    section: 'chapter', mode: 'replace', apply: false, id: 'P1-V1-C1', content: CHAPTER,
+  });
+  assert.equal(dry.stats.paragraphs, packet.counts.paragraphs);
 });
 
 test('packet 的线索里带 style findings 与可数候选', () => {
@@ -94,6 +103,36 @@ test('审稿报告：非法类别或定级被报出来', () => {
   assert.equal(result.ok, false);
   assert.ok(result.problems.some((item) => item.includes('category 非法')));
   assert.ok(result.problems.some((item) => item.includes('verdict 非法')));
+});
+
+test('审稿报告：章节、段落和最短引文都必须对得上', () => {
+  const project = makeProject();
+  const packet = buildReviewPacket(project, { chapterId: 'P1-V1-C1' });
+  const allEmpty = CATEGORIES.map((item) => item.id);
+
+  const wrongChapter = validateReviewReport(packet, {
+    chapter: 'P9-V9-C9',
+    findings: [],
+    empty_categories: allEmpty,
+  });
+  assert.equal(wrongChapter.ok, false);
+  assert.ok(wrongChapter.problems.some((item) => item.includes('chapter')));
+
+  const shortQuote = validateReviewReport(packet, {
+    chapter: 'P1-V1-C1',
+    findings: [{ category: 'collocation', verdict: 'suspicious', paragraph: 3, quote: '的', problem: '太短' }],
+    empty_categories: allEmpty,
+  });
+  assert.equal(shortQuote.ok, false);
+  assert.ok(shortQuote.problems.some((item) => item.includes('过短')));
+
+  const wrongParagraph = validateReviewReport(packet, {
+    chapter: 'P1-V1-C1',
+    findings: [{ category: 'collocation', verdict: 'suspicious', paragraph: 4, quote: '名字不死', problem: '引文不在这一段' }],
+    empty_categories: allEmpty,
+  });
+  assert.equal(wrongParagraph.ok, false);
+  assert.ok(wrongParagraph.problems.some((item) => item.includes('指定段落')));
 });
 
 test('不存在的章节 → usage.error 带可执行提示', () => {

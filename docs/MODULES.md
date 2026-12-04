@@ -40,6 +40,7 @@
 | `scripts/project.js` | 项目生命周期 + artifact store + registry + export/sources/graph 的完整 API（27 个导出） | `cli/**`、`tests/**`、外部调用方 |
 | `scripts/schema.js` | `finding`、`validate*`、`checkProject`/`checkCandidate`、`outlineIndex` | `write.js`、`read.js`、`doctor.js`、`cli/**` |
 | `scripts/ideas.js` | `drawIdeas`、`ideasTypes`、`validateIdeaDraw` | `cli/**`、`tests/**` |
+| `scripts/review.js` | 审稿包装配、报告校验、投喂文本 | `cli/**`、`tests/**` |
 | `scripts/rules/index.js` | 规则实现的统一出口（schema.js 的唯一依赖） | `schema.js`、rules 内部 |
 | `scripts/contracts.js` | setup/outline 形状、ID 正则、registry 状态枚举、资源类别等唯一数据契约 | `rules/**`、`ideas/**`、`registry.js`、`decks/index.js` |
 | `scripts/decks/index.js` | 题材 deck 注册表与 `selectDeck` | `ideas/**`、`rules/**`（只读常量） |
@@ -55,6 +56,7 @@
 | rules | `scripts/rules/**`、`scripts/schema.js` | 新增/调整校验规则、finding 文案 |
 | ideas | `scripts/ideas/**`、`scripts/decks/**` | 抽卡逻辑、题材数据、生成器修复 |
 | project-state | `scripts/paths.js`、`scripts/state.js`、`scripts/project-core.js`、`scripts/project.js`、`scripts/store.js` | 项目生命周期、状态快照、artifact 保存 |
+| review | `scripts/review.js` | 审稿包、报告校验、冷读投喂文本 |
 | artifact-io | `scripts/write.js`、`scripts/read.js`、`scripts/export.js` | 写入管线、读取器、导出格式 |
 | registry | `scripts/registry.js`、`scripts/registry-rules.js`、`scripts/registry-store.js` / `registry-snapshot.js` / `registry-operations.js` / `registry-backup.js`、`scripts/registry-actions.js` / `registry-clean.js` / `registry-abandon.js` / `registry-repair.js` / `registry-status.js` / `registry-docs.js`、`scripts/doctor.js` | registry 一致性、备份/undo、doctor |
 | sources-graph | `scripts/sources.js`、`scripts/sources/**`、`scripts/graph.js`、`scripts/guides.js` | 联网检索/SSRF（固定 IP 连接）、实体图、文档读取 |

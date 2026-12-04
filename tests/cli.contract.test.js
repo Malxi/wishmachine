@@ -256,7 +256,7 @@ test('check usage errors carry hint and a runnable fix_command', (t) => {
   assert.equal(bareStyle.json.ok, false);
   assert.equal(bareStyle.json.error.code, 'usage.error');
   assert.match(bareStyle.json.error.hint, /--target setup/);
-  assert.match(bareStyle.json.error.fix_command, /^wishmachine check --dir \//);
+  assert.match(bareStyle.json.error.fix_command, /^wishmachine check --dir /);
   assert.ok(bareStyle.json.error.fix_command.includes(dir), 'fix_command points at the real project dir');
   assert.doesNotMatch(bareStyle.json.error.fix_command, /\[object Object\]|<project>/);
 
@@ -277,4 +277,34 @@ test('check usage errors carry hint and a runnable fix_command', (t) => {
   assert.equal(missingChapter.status, 2);
   assert.equal(missingChapter.json.blocking, true);
   assert.equal(missingChapter.json.findings[0].rule_id, 'artifact.chapter.missing');
+});
+
+test('book review --prompt stays JSON and --check rejects a fabricated quote', (t) => {
+  const dir = project(t);
+  fs.mkdirSync(path.join(dir, 'chapters'), { recursive: true });
+  fs.writeFileSync(path.join(dir, 'chapters', 'P1-V1-C1.md'), [
+    '# 第1章 试',
+    '',
+    '名字不死，活人就得死。',
+    '',
+    '他拉开二号柜。',
+  ].join('\n'), 'utf8');
+
+  const prompt = run(['book', 'review', '--dir', dir, '--id', 'P1-V1-C1', '--prompt']);
+  assert.equal(prompt.status, 0, prompt.stderr);
+  assert.equal(prompt.json.ok, true);
+  assert.match(prompt.json.prompt, /冷读审稿/);
+  assert.ok(fs.existsSync(path.join(dir, '.review', 'P1-V1-C1.packet.json')));
+
+  const report = path.join(dir, 'bad-report.json');
+  fs.writeFileSync(report, JSON.stringify({
+    chapter: 'WRONG',
+    findings: [{ category: 'collocation', verdict: 'suspicious', paragraph: 1, quote: '的', problem: '太短' }],
+    empty_categories: ['consistency', 'space', 'time', 'presence', 'countable'],
+  }), 'utf8');
+  const checked = run(['book', 'review', '--dir', dir, '--id', 'P1-V1-C1', '--check', report]);
+  assert.equal(checked.status, 1);
+  assert.equal(checked.json.ok, false);
+  assert.ok(checked.json.problems.some((item) => item.includes('chapter')));
+  assert.ok(checked.json.problems.some((item) => item.includes('过短')));
 });

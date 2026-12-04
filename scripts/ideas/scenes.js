@@ -103,6 +103,7 @@ function buildScenes({
     cast: (castInfo.names || []).filter((name) => name && name !== castInfo.leadName),
     location: plot.location?.name || '',
     caseName: plot.case_title || plot.premise?.title || '',
+    genre: plot.genre || '',
     avoid: avoidSceneCards || null,
   });
   const scenes = [];

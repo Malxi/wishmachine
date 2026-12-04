@@ -5,6 +5,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { hashSeed, mulberry32, pick } from '../util.js';
+import { conceptOverlapCount, semanticCollision, semanticOverlap, settingMismatch } from './combo-overlap.js';
+import { buildLogline } from './combo-logline.js';
 
 const DEFAULT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'data', 'cards');
 const PACK_NAMES = ['archetypes', 'engines', 'settings', 'twists', 'costs', 'motifs', 'genres'];
@@ -174,17 +176,25 @@ function scoreCombination(parts, context) {
   const specificity = cards.reduce((sum, card) => sum + (Number(card.specificity) || 1), 0) / (cards.length * 3);
   const novelty = rarityScore(cards, frequency);
   const cohesion = cohesionScore(cards);
+  const overlap = semanticOverlap(cards);
+  const conceptOverlap = conceptOverlapCount(parts);
+  const collision = semanticCollision(cards);
   const weights = STRATEGY_WEIGHTS[strategy] || STRATEGY_WEIGHTS.balanced;
   const score = genre * weights.genre + contradiction * weights.contradiction
-    + specificity * weights.specificity + novelty * weights.novelty + cohesion * weights.cohesion;
+    + specificity * weights.specificity + novelty * weights.novelty + cohesion * weights.cohesion
+    - overlap * 0.08 - conceptOverlap * 0.3 - collision * 0.04 - settingMismatch(parts) * 0.15;
   return {
-    score: round(score),
+    score: round(Math.max(0, score)),
+    quality: round(Math.max(0, Math.min(1, 0.55 + cohesion * 0.3 + specificity * 0.1 - overlap * 0.1 - conceptOverlap * 0.2 - collision * 0.05 - settingMismatch(parts) * 0.25))),
     why: [
       `genre ${round(genre)}`,
       `contradiction ${round(contradiction)}`,
       `specificity ${round(specificity)}`,
       `novelty ${round(novelty)}`,
       `cohesion ${round(cohesion)}`,
+      `overlap ${overlap}`,
+      `conceptOverlap ${conceptOverlap}`,
+      `collision ${collision}`,
     ],
   };
 }
@@ -195,21 +205,14 @@ function avoidHit(card, avoid) {
   return tagsOf(card).some((tag) => avoid.has(tag));
 }
 
-function pickPart(pack, rng, targets, avoid) {
+function pickPart({ pack, rng, targets, avoid, fallbackPacks, name }) {
   const filtered = pack.filter((card) => matchesGenre(card, targets) && !avoidHit(card, avoid));
+  if (!filtered.length && fallbackPacks && name) fallbackPacks.add(name);
   const pool = filtered.length ? filtered : pack.filter((card) => !avoidHit(card, avoid));
   return pool.length ? pick(rng, pool) : null;
 }
 
-function buildLogline(parts) {
-  const archetype = parts.archetypes;
-  const engine = parts.engines;
-  const setting = parts.settings;
-  const twist = parts.twists;
-  const cost = parts.costs;
-  const motif = parts.motifs;
-  return `${archetype.name}在${setting.name}里，被「${engine.name}」推着走：${engine.stakes}。中途转向「${twist.name}」，代价落在「${cost.name}」，母题是「${motif.name}」。`;
-}
+
 
 function buildCombination(parts, context) {
   const scored = scoreCombination(parts, context);
@@ -219,15 +222,60 @@ function buildCombination(parts, context) {
   const licenses = [...new Set(Object.values(components).map((card) => card.license).filter(Boolean))];
   return {
     id: `combo-${context.seed}-${context.index + 1}`,
-    title: `${parts.archetypes.name}·${parts.engines.name}`,
-    logline: buildLogline(parts),
+    title: `${parts.archetypes.name}·${parts.engines.name}·${parts.settings.name}`,
+    logline: buildLogline(parts, context.index),
     score: scored.score,
+    quality: scored.quality,
     why: scored.why,
     tags,
     components,
     sources,
     licenses,
   };
+}
+
+// Picking the top N scored combinations alone clusters around the same two or
+// three components (the score range is narrow). Reuse a component only when the
+// score gap is worth it, so a 10-card draw actually shows ten different worlds.
+const DIVERSITY_WEIGHTS = { balanced: 0.08, focused: 0.02, diverse: 0.14, wild: 0.1, safe: 0.05 };
+
+const OVERCAP_WEIGHT = {
+  archetypes: 1, engines: 1, settings: 1, twists: 0.8, costs: 1, motifs: 1,
+};
+
+function selectDiverse(ranked, count, strategy, caps) {
+  const weight = DIVERSITY_WEIGHTS[strategy] ?? DIVERSITY_WEIGHTS.balanced;
+  const clean = ranked.filter((combo) => conceptOverlapCount(combo.components) === 0);
+  const remaining = (clean.filter((combo) => combo.quality >= 0.5).length >= count ? clean.filter((combo) => combo.quality >= 0.5) : clean.length >= count ? clean : ranked).slice();
+  const selected = [];
+  const usage = new Map();
+  const pairUsage = new Map();
+  while (selected.length < count && remaining.length > 0) {
+    let bestIndex = 0;
+    let bestAdjusted = -Infinity;
+    for (let index = 0; index < remaining.length; index += 1) {
+      const combo = remaining[index];
+      const overCap = COMBO_PACKS.reduce((sum, name) => (
+        sum + ((usage.get(combo.components[name].id) || 0) >= caps[name] ? OVERCAP_WEIGHT[name] : 0)
+      ), 0);
+      const reuse = COMBO_PACKS.reduce((sum, name) => sum + (usage.get(combo.components[name].id) || 0), 0);
+      const pair = `${combo.components.archetypes.id}|${combo.components.engines.id}`;
+      const adjusted = combo.score - reuse * weight - overCap - (pairUsage.has(pair) ? 0.5 : 0) - Math.max(0, 0.5 - combo.quality) * 0.3;
+      if (adjusted > bestAdjusted) {
+        bestAdjusted = adjusted;
+        bestIndex = index;
+      }
+    }
+    const [combo] = remaining.splice(bestIndex, 1);
+    selected.push(combo);
+    for (const name of COMBO_PACKS) {
+      const id = combo.components[name].id;
+      usage.set(id, (usage.get(id) || 0) + 1);
+    }
+    const pair = `${combo.components.archetypes.id}|${combo.components.engines.id}`;
+    pairUsage.set(pair, (pairUsage.get(pair) || 0) + 1);
+  }
+  return selected;
 }
 
 export function drawCombos(options = {}) {
@@ -240,11 +288,15 @@ export function drawCombos(options = {}) {
   const frequency = tagFrequency(Object.values(pool.packs).flat());
   const rng = mulberry32(hashSeed(`${seed}:combo:${strategy}:${targets.join('|')}:${[...avoid].sort().join('|')}`));
   const context = { seed, strategy, targets, frequency };
-  const wanted = Math.max(count, Math.min(40, Number(options.candidates) || count * 4));
+  const wanted = Math.max(count, Math.min(300, Number(options.candidates) || count * 30));
   const combinations = [];
+  const fallbackPacks = new Set();
   const seen = new Set();
   for (let attempt = 0; attempt < wanted * 12 && combinations.length < wanted; attempt += 1) {
-    const parts = Object.fromEntries(COMBO_PACKS.map((name) => [name, pickPart(pool.packs[name], rng, targets, avoid)]));
+    const parts = Object.fromEntries(COMBO_PACKS.map((name) => [
+      name,
+      pickPart({ pack: pool.packs[name], rng, targets, avoid, fallbackPacks, name }),
+    ]));
     if (Object.values(parts).some((card) => !card)) continue;
     const key = COMBO_PACKS.map((name) => parts[name].id).join('|');
     if (seen.has(key)) continue;
@@ -252,7 +304,17 @@ export function drawCombos(options = {}) {
     combinations.push(buildCombination(parts, { ...context, index: combinations.length }));
   }
   combinations.sort((left, right) => right.score - left.score || left.id.localeCompare(right.id));
-  return combinations.slice(0, count).map((combo, index) => ({ ...combo, rank: index + 1 }));
+  const caps = Object.fromEntries(COMBO_PACKS.map((name) => {
+    const matched = pool.packs[name].filter((card) => matchesGenre(card, targets) && !avoidHit(card, avoid));
+    const fallback = pool.packs[name].filter((card) => !avoidHit(card, avoid));
+    const available = (matched.length > 0 ? matched : fallback).length;
+    return [name, Math.max(1, Math.ceil(count / Math.max(1, available)))];
+  }));
+  const selected = selectDiverse(combinations, count, strategy, caps)
+    .sort((left, right) => right.score - left.score || right.quality - left.quality || left.id.localeCompare(right.id));
+  const results = selected.map((combo, index) => ({ ...combo, rank: index + 1 }));
+  results.fallbackPacks = [...fallbackPacks];
+  return results;
 }
 
 export function cardStats(root = DEFAULT_ROOT) {
@@ -262,12 +324,23 @@ export function cardStats(root = DEFAULT_ROOT) {
   const missing = all.filter((card) => !card.source || !card.license).map((card) => card.id);
   const byLicense = {};
   for (const card of all) byLicense[card.license || 'missing'] = (byLicense[card.license || 'missing'] || 0) + 1;
+  const genreCoverage = Object.fromEntries((pool.packs.genres || []).map((genreCard) => {
+    const names = new Set([genreCard.name, ...asArray(genreCard.aliases)].map((name) => String(name).toLowerCase()));
+    return [genreCard.name, Object.fromEntries(COMBO_PACKS.map((name) => [name,
+      pool.packs[name].filter((card) => genresOf(card).some((genre) => names.has(genre.toLowerCase()))).length]))];
+  }));
+  const thinGenreDetails = Object.entries(genreCoverage)
+    .filter(([, coverage]) => COMBO_PACKS.some((name) => coverage[name] === 0))
+    .map(([genre, coverage]) => ({ genre, missing: COMBO_PACKS.filter((name) => coverage[name] === 0) }));
   return {
     root: pool.root,
     packs: Object.fromEntries(Object.entries(pool.packs).map(([name, cards]) => [name, cards.length])),
     cards: all.length,
     tags: tags.size,
     top_tags: [...tags.entries()].sort((left, right) => right[1] - left[1]).slice(0, 12).map(([tag, count]) => ({ tag, count })),
+    genre_coverage: genreCoverage,
+    thin_genres: thinGenreDetails.map((entry) => entry.genre),
+    thin_genre_details: thinGenreDetails,
     missing_source_or_license: missing,
     licenses: byLicense,
     sources: pool.manifest?.sources?.map((source) => source.name) || [],

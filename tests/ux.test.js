@@ -261,6 +261,7 @@ test('per-command --help is scoped while bare --help stays global', () => {
     audit: ['audit', '--help'],
     bookInit: ['book', 'init', '--help'],
     bookWrite: ['book', 'write', '--help'],
+    bookReview: ['book', 'review', '--help'],
     bookGroup: ['book', '--help'],
     bookRegistry: ['book', 'registry', 'log', '--help'],
     ideasGroup: ['ideas', '--help'],
@@ -277,6 +278,7 @@ test('per-command --help is scoped while bare --help stays global', () => {
   assert.match(run(['check', '--help']).stdout, /--ignore-file/);
   assert.match(run(['ideas', 'validate', '--help']).stdout, /--ignore-file/);
   assert.match(run(['book', 'write', '--help']).stdout, /--from-idea/);
+  assert.match(run(['book', 'review', '--help']).stdout, /--prompt/);
   assert.match(run(['book', 'registry', 'log', '--help']).stdout, /--limit/);
   assert.match(run(['gen', 'workflow', '--help']).stdout, /gen workflow list/);
   const checkHelp = run(['check', '--help']).stdout;

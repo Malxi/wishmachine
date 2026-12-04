@@ -1,18 +1,18 @@
 ---
 name: wishmachine
-description: "这是一台许愿机，将你的奇思妙想变成小说：项目状态、确定性检查、参考抽卡与 artifact 原子写入"
-description_zh: "这是一台许愿机，将你的奇思妙想变成小说：项目状态、确定性检查、参考抽卡与 artifact 原子写入"
-description_en: "A wish machine that turns ideas into a novel: project state, deterministic checks, idea draws and atomic artifact writes."
+description: "这是一台许愿机，将你的奇思妙想变成小说，内含完整的小说创作流程，丰富的创作参考，人类创作检查，奇妙抽卡组合等，快来试一试吧！"
+description_zh: "这是一台许愿机，将你的奇思妙想变成小说，内含完整的小说创作流程，丰富的创作参考，人类创作检查，奇妙抽卡组合等，快来试一试吧！"
+description_en: "A wish machine that turns your ideas into a novel: a complete writing workflow, rich creative references, human-writing checks, whimsical draw-card combinations and more. Come and try it!"
 display_name: 小说许愿机
 display_name_en: Novel Wish Machine
 examples_zh:
-  - "创建一个 3 卷 × 5 章的科幻小说项目"
-  - "检查大纲的阻塞问题"
-  - "抽 12 个科幻角色名卡"
+  - "写一本融合银翼杀手、异型、希德尼娅骑士和 EVA 元素的星际太空史诗小说"
+  - "帮我想几个科幻剧情，并审核剧情大纲"
+  - "帮我给章节去一下 AI 味"
 examples_en:
-  - "Create a 3-volume × 5-chapter science-fiction project"
-  - "Check the outline for blocking findings"
-  - "Draw 12 science-fiction name cards"
+  - "Write a star-spanning space epic blending Blade Runner, Alien, Knights of Sidonia and Evangelion"
+  - "Brainstorm a few sci-fi plot ideas and review the story outline"
+  - "Remove the AI feel from these chapters"
 version: 0.8.0
 author: Malxi
 ---
@@ -149,18 +149,19 @@ $WM doctor --dir my-book                             # 目录/配置/JSON/regist
 4. 章节 loop：初稿 → **通读清单**（`references/pass-review.md`：搭配 / 前后一致 / 空间 / 时间 /
    在场与知情 / 可数，六类逐类过一遍，报可疑句，人挑，模型定点改）→ `check --profile style --target chapter --id`
    → 只改命中句/段 → 复检，最多 2 轮；指标回到健康带即可，不追 0。
+   每场戏先过“目标/阻碍/转折/结果”，连续两段没有新信息就合并或删；母题预算见 `references/scene-guide.md`。
    **顺序不能反**：检查器测句法指纹，测不出"这句话站不站得住"（实测放过了 `名字不死` 和
    前一秒停掉的排风扇又在响）；通读清单是唯一能覆盖搭配与自洽的一步。
    **这一步必须自己起一个新上下文的子 agent 去审，不许自己审自己**——冷眼来自上下文隔离，
    不来自换模型（实测：写这一章的 agent 追着"目标/阻碍/代价"，看不见自己刚写的排风扇；
    换个新会话立刻看见）。同章实测：人工通读找到 2 条，按包冷审出 4 确认 + 8 可疑。
    - 出包并打印投喂文本：`wishmachine book review --dir <p> --id <chapter> --prompt`
-     （包写入 `<p>/.review/<chapter>.packet.json`，文本里已含报告路径与六类问句）
+     （包写入 `<p>/.review/<chapter>.packet.json`；返回 JSON，`prompt` 字段里已含报告路径与六类问句）
    - 把这段文本交给**新会话/独立子 agent** 执行（用你自己平台提供的 subagent，`fork_context=false`；
      嵌套 `codex exec` 在受限沙箱里会被拦网络，别依赖它），
      它只读不改，把报告写到 `<p>/.review/<chapter>.report.json`
    - 回收：`wishmachine book review --dir <p> --id <chapter> --check <p>/.review/<chapter>.report.json`
-     `quote` 必须逐字出现在正文里（挡住编造）、六类没覆盖会列出来、有 `confirmed` 退出码 2、
+     `quote` 至少 4 个字且必须逐字出现在 `paragraph` 指定段落里（挡住编造）、六类没覆盖会列出来、有 `confirmed` 退出码 2、
      只有 `suspicious` 退出 0；报告被判有问题就重审，不要改正文蒙过去
    - `confirmed` 全部改掉；`suspicious` 逐条判断，涉及设定的标注待作者定
    - **能力边界**（实测）：冷审稳定抓前后矛盾，抓不全空间/知情/时间线（每次报的都不同），
@@ -168,8 +169,8 @@ $WM doctor --dir my-book                             # 目录/配置/JSON/regist
      `leads.collocation_flags`（规则扫出来的，一击命中），"读起来不对劲"必须人读。
    - 动宾搭配（`拉开`+`尸体` 这类）用语料共现查：
      `python3 tools/collocation_corpus.py check --table data/collocation/verb-object.json <章节文件>`
-     —— 它会把该动词在真实语料里常带的词一并列出来，精度约 1/3，只做提示，别当自动判定。每场戏先过“目标/阻碍/转折/结果”，
-   连续两段没有新信息就合并或删；母题预算见 `references/scene-guide.md`。
+     —— 它会把该动词在真实语料里常带的词一并列出来，精度约 1/3，只做提示，别当自动判定。
+     该脚本需要 Python 3 + jieba（`python3 -m pip install -r tools/requirements.txt`）；`tools/` 随 skill 包分发。
    除 `fragments` / `enumeration` / `counting_tic` / `recount_tic` 外，重点看中文句法：
    `translationese`（翻译腔）、`nominalization`（名词化/弱动词）、`jargon`（黑话）、
    `emotion_body`（身体表演式情绪）、`soft_adverbs`（微微/缓缓/淡淡）、
@@ -194,7 +195,7 @@ $WM ideas validate --dir my-book --all
 
 | 参数 | 说明 |
 |---|---|
-| `--type` | 默认 namecard，共 22 种；`ideas types` 列出；`combo` 是 JSON 卡池组合抽卡 |
+| `--type` | 默认 namecard，共 23 种；`ideas types` 列出；`combo` 是 JSON 卡池组合抽卡，`stylepack` 抽叙述腔调卡 |
 | `--genre` | 科幻（默认）/修仙/悬疑/都市/历史/言情；未收录的题材回退默认科幻盘并在 `meta.warnings` 里给出 `genre.fallback` 提示 |
 | `--count` | composite（worldpack/plotpack/outlinepack）默认 1、上限 10；其他默认 5、上限 50；超限降级并 warning |
 | `--seed` | 确定性复现；省略则随机 |

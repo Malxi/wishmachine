@@ -146,7 +146,8 @@ function buildReviewPacket(project, options = {}) {
         empty_categories: '<列出确实没有问题的类别 id>',
       },
       rules: [
-        'quote 必须逐字出现在章节正文里，否则视为编造，校验失败',
+        'chapter 必须等于当前章节 id',
+        'quote 至少 4 个字，且必须逐字出现在 paragraph 指定的段落里；否则视为编造，校验失败',
         '不确定用 suspicious，只有确认矛盾才用 confirmed',
         '每一类都要过一遍；没有问题的类别写进 empty_categories，不许为凑数编问题',
       ],
@@ -154,25 +155,59 @@ function buildReviewPacket(project, options = {}) {
   };
 }
 
+const MIN_QUOTE_CHARS = 4;
+
 function validateReviewReport(packet, report) {
   const findings = Array.isArray(report?.findings) ? report.findings : [];
   const text = readText(path.resolve(packet.project_dir || '', packet.chapter_file));
+  const paragraphs = splitParagraphs(text);
   const problems = [];
   const confirmed = [];
   const suspicious = [];
   const categoryIds = new Set(CATEGORIES.map((item) => item.id));
+  if (!report || typeof report !== 'object' || Array.isArray(report)) {
+    problems.push('report 必须是 JSON 对象');
+  } else if (report.chapter !== packet.chapter) {
+    problems.push(`report.chapter 与当前章节不一致：${String(report.chapter || '(missing)')} != ${packet.chapter}`);
+  }
+  if (!Array.isArray(report?.findings)) problems.push('report.findings 必须是数组');
   for (const [index, finding] of findings.entries()) {
     const where = `findings[${index}]`;
+    if (!finding || typeof finding !== 'object' || Array.isArray(finding)) {
+      problems.push(`${where} 必须是对象`);
+      continue;
+    }
     if (!categoryIds.has(finding.category)) problems.push(`${where}.category 非法：${finding.category}`);
     if (!VERDICTS.includes(finding.verdict)) problems.push(`${where}.verdict 非法：${finding.verdict}`);
-    if (!finding.quote || !text.includes(finding.quote)) {
-      problems.push(`${where}.quote 未在正文逐字出现（疑似编造）：${String(finding.quote || '').slice(0, 30)}`);
+    if (!finding.problem || !String(finding.problem).trim()) problems.push(`${where}.problem 不能为空`);
+    const quote = typeof finding.quote === 'string' ? finding.quote.trim() : '';
+    if (!quote) {
+      problems.push(`${where}.quote 为空`);
+      continue;
+    }
+    if ([...quote].length < MIN_QUOTE_CHARS) {
+      problems.push(`${where}.quote 过短（至少 ${MIN_QUOTE_CHARS} 个字）：${quote}`);
+      continue;
+    }
+    const paragraph = Number(finding.paragraph);
+    if (!Number.isInteger(paragraph) || paragraph < 1 || paragraph > paragraphs.length) {
+      problems.push(`${where}.paragraph 超出范围：${finding.paragraph}（正文共 ${paragraphs.length} 段）`);
+      continue;
+    }
+    if (!paragraphs[paragraph - 1].includes(quote)) {
+      problems.push(`${where}.quote 未在指定段落逐字出现（疑似编造）：${quote.slice(0, 30)}`);
       continue;
     }
     if (finding.verdict === 'confirmed') confirmed.push(finding);
     else suspicious.push(finding);
   }
   const empty = Array.isArray(report?.empty_categories) ? report.empty_categories : [];
+  if (report?.empty_categories !== undefined && !Array.isArray(report.empty_categories)) {
+    problems.push('report.empty_categories 必须是数组');
+  }
+  for (const id of empty) {
+    if (!categoryIds.has(id)) problems.push(`empty_categories 含非法类别：${id}`);
+  }
   const covered = new Set([...findings.map((item) => item.category), ...empty]);
   const uncovered = [...categoryIds].filter((id) => !covered.has(id));
   return {
@@ -204,8 +239,8 @@ function reviewPrompt({ packetFile, reportFile, chapterId }) {
     '',
     '1) 读包里 categories（六类问题的可执行问句）、chapter_file 指向的正文、leads（style 命中句与段末句、可数候选）。',
     '2) 逐类过一遍：搭配 / 前后一致 / 空间 / 时间 / 在场与知情 / 可数。',
-    `3) 按包内 contract 的 JSON 形状写报告到 ${reportFile}，chapter 填 "${chapterId}"。`,
-    '4) quote 必须与正文逐字一致（校验会拒掉编造的引文）；不确定的用 suspicious；',
+    `3) 按包内 contract 的 JSON 形状写报告到 ${reportFile}，chapter 必须填 "${chapterId}"。`,
+    '4) quote 至少 4 个字，必须与 paragraph 指定段落里的正文逐字一致（校验会拒掉编造的引文）；不确定的用 suspicious；',
     '   没有问题的类别写进 empty_categories；每一类都要真过一遍，不许为凑数编问题。',
     '5) **只读审稿包和它指向的正文**；不要读项目里别的文件（旧的审稿报告会让你抄，抄了这次就白审了）。',
     '6) 不要修改 chapters/ 下任何文件，不要重写正文。',

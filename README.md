@@ -58,8 +58,9 @@ my-book/
 |---|---|---|
 | 项目 | `book init`、`book status`、`state` | 初始化、状态快照与下一步 |
 | 阅读/写入 | `book read`、`book write` | 读 artifact；dry-run → `--apply` 写 |
+| 审稿 | `book review` | 出冷读审稿包 / 校验审稿报告（六类问题 + 逐字引文校验） |
 | 检查 | `check`、`audit`、`doctor` | 确定性检查、全项目审计、风格指标（`--profile style`）、目录/配置修复 |
-| 抽卡 | `ideas draw/import/search/discover/validate/types`、`ideas cards` | 确定性参考卡；`--type combo` 从 JSON 卡池组合抽取 |
+| 抽卡 | `ideas draw/import/search/discover/validate/types`、`ideas cards` | 确定性参考卡；`--type combo` 从 JSON 卡池组合抽取，`--type stylepack` 抽叙述腔调卡 |
 | 导出 | `export`、`refresh` | 导出 Markdown/自包含 HTML 阅读页、刷新 md 伴生文件 |
 | 指导 | `gen <workflow\|reference\|skill> <list\|read>` | 读 references 与 SKILL.md |
 | 维护 | `book registry …` | registry 状态/清理/日志/备份/undo/redo |
@@ -102,6 +103,7 @@ my-book/
 [references/stage-contracts.md](references/stage-contracts.md) 是 artifact 与输出契约总览；
 `setup-schema.md`、`outline-schema.md` 是字段形状；`book-write.md` 是 write 细节；
 `check-profiles.md` 是 profile/findings；`workflow-*.md` 是流程；
+[references/pass-review.md](references/pass-review.md) 是正文通读清单（配合 `book review`），
 [references/review-checklist.md](references/review-checklist.md) 是编辑性审查。
 
 ## 开发
@@ -111,8 +113,12 @@ npm test           # node:test（node --test）
 npm run lint       # eslint（需先 npm install）
 npm run lint:modules  # 模块分层/循环依赖/门面边界检查 + 文件/函数/参数结构门禁
 npm run pack       # 构建 dist/wishmachine-skill-{,-flat-}v<version>.zip（先校验 SKILL.md 的 YAML frontmatter）
+npm run pack:workbuddy  # 构建 WorkBuddy 上传版：脚本/数据扁平化，最多 root/目录/文件 三级
 node scripts/release.js <version> --pack  # 原子更新四处版本源并重新打包
 ```
+
+`tools/` 是随 skill 包分发的可选 Python 辅助脚本（风格卡验收、搭配候选、语料共现）；
+用法与依赖见 [tools/README.md](tools/README.md)。主 CLI 不依赖 Python。
 
 模块分层、目录所有权与并发编辑规则见 [docs/MODULES.md](docs/MODULES.md)；
 发版流程见 [RELEASING.md](RELEASING.md)，变更历史见 [CHANGELOG.md](CHANGELOG.md)。

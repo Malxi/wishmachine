@@ -67,8 +67,9 @@ unzip -l dist/wishmachine-skill-flat-v<version>.zip | grep -E 'SKILL.md|scripts/
 ```
 
 期望：两个 zip 都存在；标准版条目带 `wishmachine/` 前缀，flat 版在根；都包含
-`SKILL.md`、`scripts/wishmachine.js`、`scripts/package.json`，且**不含** `pack.js`、
-`release.js`、`check-imports.js`、`check-structure.js`、`skill-manifest.js` 等开发脚本。
+`SKILL.md`、`scripts/wishmachine.js`、`scripts/package.json`、`tools/`（SKILL.md 里引用的
+Python 辅助脚本），且**不含** `pack.js`、`release.js`、`check-imports.js`、
+`check-structure.js`、`skill-manifest.js` 等开发脚本。
 `SKILL.md` frontmatter 的 `version` 与包名一致（`scripts/pack.js` 会强校验）。
 
 ## 3.5 同步 DSH bundle 与插件索引
@@ -81,6 +82,19 @@ DSH 的链接安装走 `dsh/` bundle（见 docs/DSH.md）：
 3. 提交 B（`chore(dsh): pin bundle index to v<version>`），tag 打在 B 上——索引位于 B，
    指向包含 bundle 的 A；
 4. `npm run lint:dsh` 必须通过（CI 也会跑）。
+
+## 3.6 WorkBuddy 上传版
+
+WorkBuddy 的用户 Skill 导入器只接受 `root/<目录>/<文件>` 三级结构。发布前额外构建扁平版：
+
+```bash
+npm run pack:workbuddy
+# 产物：dist/workbuddy/wishmachine-workbuddy-v<version>.zip（带根目录）
+#       dist/workbuddy/wishmachine-workbuddy-flat-v<version>.zip（无根目录）
+```
+
+优先上传带根目录的版本；如果平台仍要求平铺，再用 flat 版。该构建会改写脚本相对导入并把
+`data/cards`、`data/style`、`data/collocation` 扁平到 `data/`，不影响标准 zip。
 
 ## 4. 提交
 
@@ -101,9 +115,9 @@ git tag -a v<version> -m "wishmachine v<version>"
 git push origin v<version>
 ```
 
-`v*` tag push 会触发 `.github/workflows/release.yml`：`npm ci` → 测试与门禁 → `npm run pack`
-→ 校验 tag 与 `package.json` 版本一致 → 创建（或复用已有）GitHub Release（`--generate-notes`）
-→ 上传 `wishmachine-skill-v<version>.zip` 与 `wishmachine-skill-flat-v<version>.zip`
+`v*` tag push 会触发 `.github/workflows/release.yml`：`npm ci` → 测试与门禁 → `npm run pack` +
+`npm run pack:workbuddy` → 校验 tag 与 `package.json` 版本一致 → 创建（或复用已有）GitHub Release
+（`--generate-notes`）→ 上传标准/flat 两个 skill zip 和两个 WorkBuddy 上传包
 （`--clobber`，可重跑）。
 
 ## 6. 发布后核验
@@ -113,8 +127,13 @@ gh release view v<version>
 gh release view v<version> --json assets --jq '.assets[].name'
 ```
 
-- 两个 zip 都在 release assets 里，文件名含正确版本号。
-- 下载标准版 zip，解压后执行 `node scripts/wishmachine.js version`，输出 `wishmachine <version>`。
+- 四个 zip 都在 release assets 里，文件名含正确版本号：
+  - `wishmachine-skill-v<version>.zip`
+  - `wishmachine-skill-flat-v<version>.zip`
+  - `wishmachine-workbuddy-v<version>.zip`
+  - `wishmachine-workbuddy-flat-v<version>.zip`
+- 下载标准版 zip 或 WorkBuddy 包，解压后执行 `node scripts/wishmachine.js version`，输出
+  `wishmachine <version>`。
 - 新建一个空目录，按 `SKILL.md` 的“路径 A”跑通 init → draw → write setup/outline → check。
 
 ## 7. 上传到 skill 平台（豆包 / Coze 等）

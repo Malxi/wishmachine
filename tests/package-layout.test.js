@@ -12,13 +12,13 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DEV_ONLY = new Set(['pack.js', 'skill-manifest.js', 'check-imports.js', 'check-structure.js']);
+const DEV_ONLY = new Set(['pack.js', 'skill-manifest.js', 'check-imports.js', 'check-structure.js', 'build-workbuddy-skill.js']);
 
 function copyShipment(dir) {
   for (const name of ['SKILL.md', 'README.md', 'LICENSE']) {
     fs.copyFileSync(path.join(root, name), path.join(dir, name));
   }
-  for (const sub of ['references', 'scripts', 'data']) {
+  for (const sub of ['references', 'scripts', 'data', 'tools']) {
     fs.cpSync(path.join(root, sub), path.join(dir, sub), {
       recursive: true,
       filter: (source) => {
@@ -55,6 +55,8 @@ test('the shipped skill layout runs without the repository root package.json', (
   assert.ok(typeNames.length >= 22, 'the shipped skill keeps its idea types');
   assert.ok(typeNames.includes('stylepack'), 'the shipped skill ships the stylepack draw');
   assert.ok(fs.existsSync(path.join(dir, 'data', 'cards', 'manifest.json')));
+  assert.ok(fs.existsSync(path.join(dir, 'tools', 'check_stylepack.py')), 'the shipped skill ships the tools it tells the agent to run');
+  assert.ok(fs.existsSync(path.join(dir, 'tools', 'collocation_corpus.py')));
   const combo = run(dir, ['ideas', 'draw', '--type', 'combo', '--genre', '科幻', '--count', '1', '--seed', '1']);
   assert.equal(combo.status, 0, combo.stderr);
   assert.equal(JSON.parse(combo.stdout).count, 1);

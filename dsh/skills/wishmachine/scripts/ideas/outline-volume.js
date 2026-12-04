@@ -6,7 +6,7 @@ import { buildChapterEvents, buildScenes, collectCastInfo, makeMystery, pickBeat
 import { buildThreadRegistry } from './registry-build.js';
 
 function resolveOutlinePackConfig(plot, options) {
-  const chapters = clampNumber(options.chapters, 3, 60, 10);
+  const chapters = clampNumber(options.chapters, 1, 60, 10);
   const scenesPerChapter = clampNumber(options.scenes, 1, 5, 3);
   const targetChars = clampNumber(options.targetChars, 500, 10000, 3000);
   return {

@@ -53,6 +53,8 @@ const HISTORY = {
   packs: [
     { theme: 'history-grain', premise: '边镇粮价：一石米换一条命', engine: '漕运制度', resources: ['粮引', '路引'], scenarios: ['粮价一夜翻倍', '瘟疫封城'], storylines: ['制度与生存', '家国与私情'], location: '边镇', faction: '边军', equipment: '官印' },
     { theme: 'history-sea', premise: '海禁：片板不许下海', engine: '市舶抽分制度', resources: ['海引', '军功札'], scenarios: ['海禁开闸', '宫变前夜'], storylines: ['海禁与海商', '旧案与新政'], location: '码头', faction: '海商', equipment: '火铳' },
+    { theme: 'history-archive', premise: '宫城档案：被烧掉的起居注', engine: '军功核验制度', resources: ['军功札', '路引'], scenarios: ['宫变前夜', '瘟疫封城'], storylines: ['旧案与新政', '家国与私情'], location: '宫城', faction: '户部', equipment: '账册' },
+    { theme: 'history-artisan', premise: '匠营：官匠的籍不能改', engine: '军功核验制度', resources: ['军功札', '粮引'], scenarios: ['瘟疫封城', '宫变前夜'], storylines: ['旧案与新政', '家国与私情'], location: '匠营', faction: '边军', equipment: '官印' },
   ],
 };
 

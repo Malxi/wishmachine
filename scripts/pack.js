@@ -64,12 +64,14 @@ function collectFiles() {
     'README.md',
     'LICENSE',
   ].map((name) => ({ absolute: path.join(ROOT, name), relative: name }));
-  for (const dir of ['references', 'scripts', 'data']) {
+  for (const dir of ['references', 'scripts', 'data', 'tools']) {
     for (const file of walk(path.join(ROOT, dir))) {
       files.push({ absolute: file.absolute, relative: `${dir}/${file.relative}` });
     }
   }
-  // Developer-only tools are not part of the installable Skill.
+  // Developer-only scripts are not part of the installable Skill. The Python
+  // helpers under tools/ are user-facing (SKILL.md tells the agent to run them),
+  // so they ship with the zip.
   const devOnly = new Set([
     'scripts/pack.js',
     'scripts/skill-manifest.js',
@@ -77,6 +79,7 @@ function collectFiles() {
     'scripts/check-structure.js',
     'scripts/release.js',
     'scripts/build-dsh-bundle.js',
+    'scripts/build-workbuddy-skill.js',
   ]);
   return files.filter((file) => !devOnly.has(file.relative));
 }

@@ -3,7 +3,9 @@
 
 Why: the cold-read reviewer cannot judge collocation ("拉开" + "尸体" sailed through three runs), and a
 word list only covers the cases someone thought of. What actually distinguishes them is usage: in real
-Chinese, "拉开" is followed by 门/抽屉/帘/柜门 and never by 尸体. So count what the language does.
+Chinese, "拉开" takes a narrow object set and never takes 尸体. So count what the language does.
+The shipped table is built from a genre-skewed corpus (web novels / suspense), so its "usual objects"
+are hints, not a dictionary; expect false positives and missing everyday collocations.
 
 build  scans a corpus, records for each physical verb the two-character objects that share its clause,
        and writes a table.
@@ -22,8 +24,12 @@ import os
 import re
 import sys
 
-import jieba
-import jieba.posseg as posseg
+try:
+    import jieba
+    import jieba.posseg as posseg
+except ImportError:
+    sys.stderr.write('collocation_corpus.py needs jieba: python3 -m pip install -r tools/requirements.txt\n')
+    raise SystemExit(1)
 
 # 只收物理动作动词：这些词的受事在真实语料里范围很窄，统计就有意义。
 VERBS = [

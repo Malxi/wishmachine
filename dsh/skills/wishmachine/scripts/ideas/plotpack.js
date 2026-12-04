@@ -1,11 +1,13 @@
 // plotpack assembly: beat sheet and plot graph built on top of a worldpack.
-function resolvePlotpackRefs(pack) {
-  const storyline = pack.storylines?.[0] || null;
+function resolvePlotpackRefs(pack, variant = 0) {
+  const storylines = pack.storylines || [];
+  const scenarios = pack.scenarios || [];
+  const storyline = storylines.length ? storylines[variant % storylines.length] : null;
   return {
     premise: pack.premise,
     storyline,
-    scenarioA: pack.scenarios?.[0] || null,
-    scenarioB: pack.scenarios?.[1] || null,
+    scenarioA: scenarios.length ? scenarios[variant % scenarios.length] : null,
+    scenarioB: scenarios.length ? scenarios[(variant + 1) % scenarios.length] : null,
     blocking: (pack.cast_relations || []).find((relation) => relation.semantic === 'blocks' || relation.type === 'blocks') || null,
     support: (pack.cast_relations || []).find((relation) => relation.semantic === 'supports' || relation.type === 'supports') || null,
     storylineRef: storyline?.id || storyline?.title || '',
@@ -46,7 +48,7 @@ function buildPlotBeats(pack, refs) {
       chapter: 4,
       function: 'crisis',
       beat: blocking
-        ? `${blocking.stake}；反派让主角第一次付出无法回收的代价。`
+        ? `${blocking.stake}；${storyline?.escalation || '反派让主角第一次付出无法回收的代价。'}`
         : storyline?.payoff || '主角必须在两个都不想要的答案之间选择。',
       source: 'cast_relation',
       source_id: blocking ? `${blocking.from}->${blocking.to}` : '',
@@ -93,8 +95,8 @@ function buildPlotGraph(pack, id, premise, beats) {
   };
 }
 
-function buildPlotpack(pack, seed, index) {
-  const refs = resolvePlotpackRefs(pack);
+function buildPlotpack(pack, seed, index, variant = 0) {
+  const refs = resolvePlotpackRefs(pack, variant);
   const beats = buildPlotBeats(pack, refs);
   const id = `plotpack-${seed}-${String(index + 1).padStart(2, '0')}`;
   return {

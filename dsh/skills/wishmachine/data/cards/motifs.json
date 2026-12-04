@@ -7,8 +7,18 @@
       "id": "motif-creation-responsibility",
       "name": "造物与责任",
       "summary": "创造者只想证明自己能造，却拒绝回答造物“为什么活着”。",
-      "tags": ["造物", "责任", "遗弃", "伦理"],
-      "genres": ["科幻", "恐怖", "剧情", "奇幻"],
+      "tags": [
+        "造物",
+        "责任",
+        "遗弃",
+        "伦理"
+      ],
+      "genres": [
+        "科幻",
+        "恐怖",
+        "剧情",
+        "奇幻"
+      ],
       "source": "gutenberg:frankenstein",
       "license": "public domain (inspired by Project Gutenberg)"
     },
@@ -16,8 +26,20 @@
       "id": "motif-double",
       "name": "替身/双重",
       "summary": "一个人用另一个自己承担代价，最后分不清哪一个才是原版。",
-      "tags": ["替身", "身份", "分裂", "秘密"],
-      "genres": ["悬疑", "惊悚", "科幻", "剧情"],
+      "tags": [
+        "替身",
+        "身份",
+        "分裂",
+        "秘密"
+      ],
+      "genres": [
+        "悬疑",
+        "惊悚",
+        "科幻",
+        "剧情",
+        "爱情",
+        "动作"
+      ],
       "source": "gutenberg:jekyll-and-hyde",
       "license": "public domain (inspired by Project Gutenberg)"
     },
@@ -25,8 +47,18 @@
       "id": "motif-voyage-escape",
       "name": "航行与逃离",
       "summary": "出发不是为了到达，而是为了离开一个再也回不去的地方。",
-      "tags": ["航行", "逃离", "孤独", "边界"],
-      "genres": ["冒险", "剧情", "科幻", "历史"],
+      "tags": [
+        "航行",
+        "逃离",
+        "孤独",
+        "边界"
+      ],
+      "genres": [
+        "冒险",
+        "剧情",
+        "科幻",
+        "历史"
+      ],
       "source": "gutenberg:moby-dick",
       "license": "public domain (inspired by Project Gutenberg)"
     },
@@ -34,8 +66,21 @@
       "id": "motif-old-house",
       "name": "旧宅",
       "summary": "房子记得住所有事，住在里面的人却总说“过去就过去了”。",
-      "tags": ["旧宅", "记忆", "家族", "秘密"],
-      "genres": ["悬疑", "恐怖", "剧情", "家族"],
+      "tags": [
+        "旧宅",
+        "记忆",
+        "家族",
+        "秘密"
+      ],
+      "genres": [
+        "悬疑",
+        "恐怖",
+        "剧情",
+        "家族",
+        "爱情",
+        "喜剧",
+        "西部"
+      ],
       "source": "gutenberg:the-fall-of-the-house-of-usher",
       "license": "public domain (inspired by Project Gutenberg)"
     },
@@ -43,8 +88,21 @@
       "id": "motif-letter",
       "name": "书信/记录",
       "summary": "一份被反复转抄的记录，每一版都少一行，最后没人知道原句是什么。",
-      "tags": ["书信", "记录", "缺页", "真相"],
-      "genres": ["悬疑", "历史", "剧情", "科幻"],
+      "tags": [
+        "书信",
+        "记录",
+        "缺页",
+        "真相"
+      ],
+      "genres": [
+        "悬疑",
+        "历史",
+        "剧情",
+        "科幻",
+        "爱情",
+        "战争",
+        "喜剧"
+      ],
       "source": "gutenberg:dracula",
       "license": "public domain (inspired by Project Gutenberg)"
     },
@@ -52,26 +110,60 @@
       "id": "motif-trial",
       "name": "审判",
       "summary": "所有人都知道判决是错的，但没有人愿意第一个说出“不”。",
-      "tags": ["审判", "制度", "共谋", "沉默"],
-      "genres": ["剧情", "犯罪", "历史", "政治"],
+      "tags": [
+        "审判",
+        "制度",
+        "共谋",
+        "沉默"
+      ],
+      "genres": [
+        "剧情",
+        "犯罪",
+        "历史",
+        "政治",
+        "战争"
+      ],
       "source": "cmu-movie-summary:courtroom",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "motif-plague",
       "name": "瘟疫/传播",
       "summary": "灾难不是从外面来的，是沿着人们每天走的路线一点点扩散的。",
-      "tags": ["瘟疫", "传播", "社区", "恐惧"],
-      "genres": ["科幻", "恐怖", "剧情", "灾难"],
+      "tags": [
+        "瘟疫",
+        "传播",
+        "社区",
+        "恐惧"
+      ],
+      "genres": [
+        "科幻",
+        "恐怖",
+        "剧情",
+        "灾难"
+      ],
       "source": "cmu-movie-summary:epidemic",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "motif-machine",
       "name": "机械/系统",
       "summary": "系统运转得很好，只是它的正常运转以某些人的消失为条件。",
-      "tags": ["机械", "系统", "效率", "代价"],
-      "genres": ["科幻", "反乌托邦", "剧情", "惊悚"],
+      "tags": [
+        "机械",
+        "系统",
+        "效率",
+        "代价"
+      ],
+      "genres": [
+        "科幻",
+        "反乌托邦",
+        "剧情",
+        "惊悚",
+        "动作",
+        "战争",
+        "西部"
+      ],
       "source": "gutenberg:the-time-machine",
       "license": "public domain (inspired by Project Gutenberg)"
     },
@@ -79,19 +171,287 @@
       "id": "motif-wilderness",
       "name": "荒野",
       "summary": "离开人群之后，人才发现自己一直遵守的规矩是谁定的。",
-      "tags": ["荒野", "孤独", "规矩", "生存"],
-      "genres": ["西部", "冒险", "剧情", "末日"],
+      "tags": [
+        "荒野",
+        "孤独",
+        "规矩",
+        "生存"
+      ],
+      "genres": [
+        "西部",
+        "冒险",
+        "剧情",
+        "末日",
+        "动作",
+        "战争"
+      ],
       "source": "cmu-movie-summary:western",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "motif-name",
       "name": "名字",
       "summary": "名字被记错一次，人生就拐向另一个方向；被彻底忘掉的人，连墓碑都没有。",
-      "tags": ["名字", "身份", "记忆", "社会"],
-      "genres": ["奇幻", "悬疑", "剧情", "历史"],
+      "tags": [
+        "名字",
+        "身份",
+        "记忆",
+        "社会"
+      ],
+      "genres": [
+        "奇幻",
+        "悬疑",
+        "剧情",
+        "历史",
+        "爱情",
+        "喜剧",
+        "西部"
+      ],
       "source": "curated",
       "license": "MIT"
+    },
+    {
+      "id": "motif-signal",
+      "name": "信号/回应",
+      "summary": "一个信号被听见之后，真正的问题不是它说了什么，而是人类决定用什么方式回答。",
+      "tags": [
+        "信号",
+        "回应",
+        "翻译",
+        "接触"
+      ],
+      "genres": [
+        "科幻",
+        "悬疑",
+        "剧情",
+        "惊悚"
+      ],
+      "source": "cmu-movie-summary:422269",
+      "source_examples": [
+        "Contact"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "motif-surveillance",
+      "name": "预知/监视",
+      "summary": "系统越能提前看见犯罪，越有理由把尚未发生的事当成已经发生。",
+      "tags": [
+        "预知",
+        "监视",
+        "定罪",
+        "自由意志"
+      ],
+      "genres": [
+        "科幻",
+        "悬疑",
+        "惊悚",
+        "犯罪",
+        "反乌托邦"
+      ],
+      "source": "cmu-movie-summary:142049",
+      "source_examples": [
+        "Minority Report"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "motif-derelict",
+      "name": "弃船/残骸",
+      "summary": "一艘被放弃的船还在发信号，信号里重复的是一段不属于求救者的日常。",
+      "tags": [
+        "弃船",
+        "残骸",
+        "信号",
+        "样本"
+      ],
+      "genres": [
+        "科幻",
+        "恐怖",
+        "惊悚",
+        "冒险"
+      ],
+      "source": "cmu-movie-summary:23487440",
+      "source_examples": [
+        "Alien"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "motif-simulation",
+      "name": "模拟/镜像",
+      "summary": "世界越像真的，越需要一个人替它证明“外面”还存在。",
+      "tags": [
+        "模拟",
+        "镜像",
+        "真实",
+        "出口"
+      ],
+      "genres": [
+        "科幻",
+        "悬疑",
+        "惊悚",
+        "剧情"
+      ],
+      "source": "cmu-movie-summary:30007",
+      "source_examples": [
+        "The Matrix"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "motif-generation",
+      "name": "代际/继承",
+      "summary": "上一代人把船、债务和罪名一起交给下一代，抵达时已经没人记得为什么要出发。",
+      "tags": [
+        "代际",
+        "继承",
+        "方舟",
+        "债务"
+      ],
+      "genres": [
+        "科幻",
+        "剧情",
+        "冒险",
+        "惊悚",
+        "反乌托邦"
+      ],
+      "source": "cmu-movie-summary:18774910",
+      "source_examples": [
+        "Pandorum"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "motif-echo",
+      "name": "回响/复制",
+      "summary": "一个人留下声音、记录和副本，原件死后它们还在替他说同一句话。",
+      "tags": [
+        "回响",
+        "复制",
+        "原件",
+        "残留"
+      ],
+      "genres": [
+        "科幻",
+        "悬疑",
+        "剧情",
+        "恐怖"
+      ],
+      "source": "cmu-movie-summary:3746",
+      "source_examples": [
+        "Blade Runner"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "motif-quarantine",
+      "name": "隔离/边界",
+      "summary": "一道门把世界分成里面和外面，守门的人比门后的东西更先改变。",
+      "tags": [
+        "隔离",
+        "边界",
+        "守门",
+        "感染"
+      ],
+      "genres": [
+        "科幻",
+        "恐怖",
+        "惊悚",
+        "剧情"
+      ],
+      "source": "cmu-movie-summary:23487440",
+      "source_examples": [
+        "Alien"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "motif-loop",
+      "name": "循环/重复",
+      "summary": "同一天反复重来，不是给人第二次机会，而是让系统多一次观察。",
+      "tags": [
+        "循环",
+        "重复",
+        "观察",
+        "系统"
+      ],
+      "genres": [
+        "科幻",
+        "悬疑",
+        "惊悚",
+        "剧情"
+      ],
+      "source": "cmu-movie-summary:30007",
+      "source_examples": [
+        "The Matrix"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "motif-farce",
+      "name": "闹剧/误会",
+      "summary": "所有人都知道一部分真相，但没人知道同一部分；门一开一关，关系就换一次。",
+      "tags": [
+        "闹剧",
+        "误会",
+        "门",
+        "关系"
+      ],
+      "genres": [
+        "喜剧",
+        "爱情",
+        "剧情",
+        "犯罪"
+      ],
+      "source": "cmu-movie-summary:76366",
+      "source_examples": [
+        "Some Like It Hot"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "motif-mask",
+      "name": "面具/伪装",
+      "summary": "每个人都戴着最适合别人的脸，摘下来时已经找不到自己的。",
+      "tags": [
+        "面具",
+        "伪装",
+        "身份",
+        "表演"
+      ],
+      "genres": [
+        "喜剧",
+        "爱情",
+        "剧情",
+        "职场"
+      ],
+      "source": "cmu-movie-summary:76394",
+      "source_examples": [
+        "Tootsie"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "motif-second-chance",
+      "name": "重逢/错过",
+      "summary": "两个人总在错过后才学会说真话；每一次重逢都像给过去补一张迟到的车票。",
+      "tags": [
+        "重逢",
+        "错过",
+        "时间",
+        "真话"
+      ],
+      "genres": [
+        "爱情",
+        "剧情",
+        "都市"
+      ],
+      "source": "cmu-movie-summary:805120",
+      "source_examples": [
+        "Before Sunset"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     }
   ]
 }

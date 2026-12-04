@@ -7,28 +7,60 @@
       "id": "twist-client-did-it",
       "name": "委托人就是凶手",
       "summary": "主角查到最后，发现最初请自己调查的人，就是唯一有能力伪造全部证据的人。",
-      "tags": ["反转", "委托人", "证据", "共谋"],
-      "genres": ["悬疑", "犯罪", "惊悚", "黑色电影"],
+      "tags": [
+        "反转",
+        "委托人",
+        "证据",
+        "共谋"
+      ],
+      "genres": [
+        "悬疑",
+        "犯罪",
+        "惊悚",
+        "黑色电影",
+        "喜剧"
+      ],
       "specificity": 2,
       "source": "cmu-movie-summary:mystery_twist",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "twist-memory-edited",
       "name": "记忆被改写",
       "summary": "主角最确信的一段记忆，是别人为了让他配合而植入的；真正的过去更糟。",
-      "tags": ["记忆", "身份", "反转", "不可靠叙述"],
-      "genres": ["科幻", "悬疑", "惊悚", "剧情"],
+      "tags": [
+        "记忆",
+        "身份",
+        "反转",
+        "不可靠叙述"
+      ],
+      "genres": [
+        "科幻",
+        "悬疑",
+        "惊悚",
+        "剧情",
+        "爱情"
+      ],
       "specificity": 3,
       "source": "cmu-movie-summary:amnesia",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "twist-monster-victim",
       "name": "怪物才是受害者",
       "summary": "一路被追杀的“怪物”，其实是唯一记得真相的证人；追杀它的人才是凶手。",
-      "tags": ["怪物", "反转", "共情", "追杀"],
-      "genres": ["恐怖", "奇幻", "剧情", "悬疑"],
+      "tags": [
+        "怪物",
+        "反转",
+        "共情",
+        "追杀"
+      ],
+      "genres": [
+        "恐怖",
+        "奇幻",
+        "剧情",
+        "悬疑"
+      ],
       "specificity": 2,
       "source": "gutenberg:frankenstein",
       "license": "public domain (inspired by Project Gutenberg)"
@@ -37,28 +69,63 @@
       "id": "twist-organization-target",
       "name": "组织目标就是主角",
       "summary": "主角以为自己混进了组织，最后发现组织从一开始就是为他建立的。",
-      "tags": ["组织", "身份", "反转", "操控"],
-      "genres": ["科幻", "惊悚", "犯罪", "悬疑"],
+      "tags": [
+        "组织",
+        "身份",
+        "反转",
+        "操控"
+      ],
+      "genres": [
+        "科幻",
+        "惊悚",
+        "犯罪",
+        "悬疑",
+        "反乌托邦"
+      ],
       "specificity": 3,
       "source": "cmu-movie-summary:conspiracy",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "twist-ally-betrayal",
       "name": "盟友叛变",
       "summary": "最可靠的盟友一直在帮主角，因为他需要主角活着走到某个特定位置。",
-      "tags": ["背叛", "盟友", "计划", "反转"],
-      "genres": ["惊悚", "犯罪", "战争", "冒险"],
+      "tags": [
+        "背叛",
+        "盟友",
+        "计划",
+        "反转"
+      ],
+      "genres": [
+        "惊悚",
+        "犯罪",
+        "战争",
+        "冒险",
+        "爱情",
+        "动作",
+        "西部",
+        "喜剧"
+      ],
       "specificity": 2,
       "source": "cmu-movie-summary:betrayal",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "twist-time-loop",
       "name": "时间循环",
       "summary": "主角以为自己在重复同一天，后来发现只有他一个人被留在了那一天。",
-      "tags": ["时间", "循环", "孤独", "反转"],
-      "genres": ["科幻", "悬疑", "剧情", "惊悚"],
+      "tags": [
+        "时间",
+        "循环",
+        "孤独",
+        "反转"
+      ],
+      "genres": [
+        "科幻",
+        "悬疑",
+        "剧情",
+        "惊悚"
+      ],
       "specificity": 3,
       "source": "curated",
       "license": "MIT"
@@ -67,61 +134,521 @@
       "id": "twist-double-identity",
       "name": "双重身份",
       "summary": "主角追查的两个人其实是同一个人，而那个人一直在用两个身份互相作证。",
-      "tags": ["身份", "双胞胎", "证据", "反转"],
-      "genres": ["悬疑", "犯罪", "剧情", "黑色电影"],
+      "tags": [
+        "身份",
+        "双胞胎",
+        "证据",
+        "反转"
+      ],
+      "genres": [
+        "悬疑",
+        "犯罪",
+        "剧情",
+        "黑色电影",
+        "爱情",
+        "历史",
+        "喜剧",
+        "反乌托邦"
+      ],
       "specificity": 2,
       "source": "cmu-movie-summary:double_identity",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "twist-prophecy-fraud",
       "name": "预言是骗局",
       "summary": "所有人相信的预言，是既得利益者为了让人按剧本行动而编的。",
-      "tags": ["预言", "骗局", "权力", "反转"],
-      "genres": ["奇幻", "科幻", "政治", "冒险"],
+      "tags": [
+        "预言",
+        "骗局",
+        "权力",
+        "反转"
+      ],
+      "genres": [
+        "奇幻",
+        "科幻",
+        "政治",
+        "冒险"
+      ],
       "specificity": 2,
       "source": "cmu-movie-summary:prophecy",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "twist-rescue-refused",
       "name": "被救的人不想被救",
       "summary": "主角拼死救出的人，最后选择回到关押自己的地方，因为那里有他真正要保护的东西。",
-      "tags": ["救援", "选择", "反转", "共情"],
-      "genres": ["剧情", "惊悚", "战争", "犯罪"],
+      "tags": [
+        "救援",
+        "选择",
+        "反转",
+        "共情"
+      ],
+      "genres": [
+        "剧情",
+        "惊悚",
+        "战争",
+        "犯罪"
+      ],
       "specificity": 2,
       "source": "cmu-movie-summary:rescue",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "twist-victory-cost",
       "name": "胜利的代价是背叛",
       "summary": "主角赢了，但赢的方式证明他和反派没有区别；唯一能庆祝的人已经不在场。",
-      "tags": ["胜利", "代价", "背叛", "反转"],
-      "genres": ["剧情", "战争", "犯罪", "科幻"],
+      "tags": [
+        "胜利",
+        "代价",
+        "背叛",
+        "反转"
+      ],
+      "genres": [
+        "剧情",
+        "战争",
+        "犯罪",
+        "科幻",
+        "动作",
+        "西部",
+        "历史"
+      ],
       "specificity": 3,
       "source": "cmu-movie-summary:tragic_victory",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "twist-rules-lie",
       "name": "规则本身是谎言",
       "summary": "主角一直遵守的规则，是反派为了让所有人自愿配合而设计的。",
-      "tags": ["规则", "系统", "反转", "制度"],
-      "genres": ["科幻", "反乌托邦", "悬疑", "剧情"],
+      "tags": [
+        "规则",
+        "系统",
+        "反转",
+        "制度"
+      ],
+      "genres": [
+        "科幻",
+        "反乌托邦",
+        "悬疑",
+        "剧情",
+        "动作",
+        "历史"
+      ],
       "specificity": 3,
       "source": "cmu-movie-summary:dystopia",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "twist-villain-right",
       "name": "反派有正当理由",
       "summary": "反派的方案在逻辑上能救更多人，主角阻止他，是因为代价落在自己人身上。",
-      "tags": ["反派", "伦理", "选择", "灰色"],
-      "genres": ["剧情", "科幻", "战争", "政治"],
+      "tags": [
+        "反派",
+        "伦理",
+        "选择",
+        "灰色"
+      ],
+      "genres": [
+        "剧情",
+        "科幻",
+        "战争",
+        "政治",
+        "动作",
+        "西部",
+        "历史",
+        "反乌托邦"
+      ],
       "specificity": 3,
       "source": "cmu-movie-summary:moral_dilemma",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "twist-created-is-target",
+      "name": "造物就是目标",
+      "summary": "追查造物的人发现造物一直在等他，因为只有他能证明造物曾经是人；追捕本身是造物申请的一次身份听证。",
+      "tags": [
+        "造物",
+        "追捕",
+        "身份",
+        "听证"
+      ],
+      "genres": [
+        "科幻",
+        "悬疑",
+        "惊悚",
+        "剧情"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:3746",
+      "source_examples": [
+        "Blade Runner"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "twist-memory-is-recording",
+      "name": "记忆是录音",
+      "summary": "主角以为自己在回忆，其实在播放一段被别人剪辑过的录音；删掉录音，他就没有过去。",
+      "tags": [
+        "记忆",
+        "录音",
+        "剪辑",
+        "身份"
+      ],
+      "genres": [
+        "科幻",
+        "悬疑",
+        "黑色电影",
+        "剧情"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:1884712",
+      "source_examples": [
+        "Dark City"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "twist-system-chose-you",
+      "name": "系统早就选中你",
+      "summary": "系统不是抓错了人，而是从一开始就把他当成必须存在的罪犯来训练；他的反抗是系统预留的升级路径。",
+      "tags": [
+        "系统",
+        "预知",
+        "训练",
+        "反抗"
+      ],
+      "genres": [
+        "科幻",
+        "悬疑",
+        "惊悚",
+        "犯罪"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:142049",
+      "source_examples": [
+        "Minority Report"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "twist-first-contact-warning",
+      "name": "首次接触是警告",
+      "summary": "信号不是邀请，是警告；人类越热情回应，越像在替对方确认坐标。",
+      "tags": [
+        "首次接触",
+        "警告",
+        "信号",
+        "坐标"
+      ],
+      "genres": [
+        "科幻",
+        "悬疑",
+        "剧情",
+        "惊悚"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:422269",
+      "source_examples": [
+        "Contact"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "twist-loop-is-containment",
+      "name": "循环是收容",
+      "summary": "时间循环不是故障，是系统用来困住异常个体的隔离仓；每一次重来都在消耗他的记忆。",
+      "tags": [
+        "循环",
+        "收容",
+        "隔离",
+        "记忆"
+      ],
+      "genres": [
+        "科幻",
+        "悬疑",
+        "惊悚",
+        "剧情"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:30007",
+      "source_examples": [
+        "The Matrix"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "twist-witness-is-target",
+      "name": "证人就是目标",
+      "summary": "被保护的关键证人其实就是系统真正要清除的目标；保护他等于替系统筛出所有同伙。",
+      "tags": [
+        "证人",
+        "目标",
+        "保护",
+        "清除"
+      ],
+      "genres": [
+        "科幻",
+        "悬疑",
+        "惊悚",
+        "犯罪"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:142049",
+      "source_examples": [
+        "Minority Report"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "twist-recording-is-alive",
+      "name": "记录是活的",
+      "summary": "主角依赖的日志或录音不是存档，而是另一个仍然在观察他的意识。",
+      "tags": [
+        "记录",
+        "意识",
+        "观察",
+        "副本"
+      ],
+      "genres": [
+        "科幻",
+        "悬疑",
+        "惊悚",
+        "剧情"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:1884712",
+      "source_examples": [
+        "Dark City"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "twist-copy-is-original",
+      "name": "副本才是原件",
+      "summary": "追查原件的人最后发现，被追的副本才是原件的第一次成功版本，自己才是后来的复制。",
+      "tags": [
+        "副本",
+        "原件",
+        "身份",
+        "反转"
+      ],
+      "genres": [
+        "科幻",
+        "悬疑",
+        "惊悚",
+        "剧情"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:3746",
+      "source_examples": [
+        "Blade Runner"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "twist-crew-is-cargo",
+      "name": "船员就是货物",
+      "summary": "飞船运的不是货物，而是被当成货物的船员；抵达目的地时，收货人只认编号。",
+      "tags": [
+        "船员",
+        "货物",
+        "编号",
+        "方舟"
+      ],
+      "genres": [
+        "科幻",
+        "恐怖",
+        "惊悚",
+        "剧情"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:18774910",
+      "source_examples": [
+        "Pandorum"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "twist-rescue-is-bait",
+      "name": "救援是诱饵",
+      "summary": "求救信号是诱饵，救援队进入后才发现自己成了新的样本；真正等待救援的人早就不在名单上。",
+      "tags": [
+        "救援",
+        "诱饵",
+        "样本",
+        "反转"
+      ],
+      "genres": [
+        "科幻",
+        "恐怖",
+        "惊悚",
+        "剧情"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:23487440",
+      "source_examples": [
+        "Alien"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "twist-rescuer-is-infected",
+      "name": "救援者已被感染",
+      "summary": "救援队把幸存者带回来，才发现真正的感染源在救援者身上；救的人越多，带回来的东西越多。",
+      "tags": [
+        "救援",
+        "感染",
+        "识别",
+        "反转"
+      ],
+      "genres": [
+        "科幻",
+        "恐怖",
+        "惊悚",
+        "剧情"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:76387",
+      "source_examples": [
+        "The Thing"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "twist-mistaken-identity",
+      "name": "认错人",
+      "summary": "所有人都在找同一个人，但每个人手里的照片不是同一张脸；真正的目标早已坐在主桌。",
+      "tags": [
+        "认错",
+        "照片",
+        "主桌",
+        "身份"
+      ],
+      "genres": [
+        "喜剧",
+        "爱情",
+        "犯罪",
+        "悬疑"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:76366",
+      "source_examples": [
+        "Some Like It Hot"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "twist-coverup-snowball",
+      "name": "越描越黑",
+      "summary": "主角为了掩盖一个小错，编出一个更大的谎；最后所有人都在替这个谎干活。",
+      "tags": [
+        "谎言",
+        "掩盖",
+        "连锁",
+        "反转"
+      ],
+      "genres": [
+        "喜剧",
+        "剧情",
+        "家庭",
+        "都市"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:348737",
+      "source_examples": [
+        "Mrs. Doubtfire"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "twist-love-letter-misfire",
+      "name": "情书送错人",
+      "summary": "一封写给 A 的情书被送到 B 手里，B 以为是给自己的；三个人都开始按错误的对象改变自己。",
+      "tags": [
+        "情书",
+        "错送",
+        "误会",
+        "表白"
+      ],
+      "genres": [
+        "爱情",
+        "喜剧",
+        "剧情"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:370064",
+      "source_examples": [
+        "Love Actually"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "twist-timing",
+      "name": "时机错位",
+      "summary": "两个人终于在同一座城市，却一个刚要走，一个刚决定留下；这次错过不是命运，是日程表。",
+      "tags": [
+        "时机",
+        "错过",
+        "重逢",
+        "城市"
+      ],
+      "genres": [
+        "爱情",
+        "剧情",
+        "喜剧"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:33270",
+      "source_examples": [
+        "When Harry Met Sally..."
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "twist-ex-returns",
+      "name": "前任回归",
+      "summary": "两个人刚决定向前走，前任带着一个更合理的理由回来；现任和前任何者更像“正确答案”，变成了公开投票。",
+      "tags": [
+        "前任",
+        "回归",
+        "选择",
+        "比较"
+      ],
+      "genres": [
+        "爱情",
+        "喜剧",
+        "剧情"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:11223",
+      "source_examples": [
+        "Four Weddings and a Funeral"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "twist-public-confession",
+      "name": "公开告白",
+      "summary": "告白被搬到所有人面前，接受变成表演，拒绝变成公开处刑；两个人真正想说的话反而不能说。",
+      "tags": [
+        "公开",
+        "告白",
+        "表演",
+        "压力"
+      ],
+      "genres": [
+        "爱情",
+        "喜剧",
+        "剧情"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:398934",
+      "source_examples": [
+        "10 Things I Hate About You"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     }
   ]
 }

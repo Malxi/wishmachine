@@ -7,183 +7,1246 @@
       "id": "eng-revenge",
       "name": "复仇推动",
       "summary": "主角锁定一个具体仇人，但每靠近一步，都要先替对方身边无辜的人付账。",
-      "tags": ["复仇", "旧伤", "暴力", "代价"],
-      "genres": ["犯罪", "动作", "剧情", "西部"],
+      "tags": [
+        "复仇",
+        "旧伤",
+        "暴力",
+        "代价"
+      ],
+      "genres": [
+        "犯罪",
+        "动作",
+        "剧情",
+        "西部",
+        "奇幻"
+      ],
       "stakes": "越接近目标，越可能变成和仇人一样的人",
-      "requires": ["旧伤", "仇人"],
-      "forbids": ["无代价复仇"],
+      "requires": [
+        "旧伤",
+        "仇人"
+      ],
+      "forbids": [
+        "无代价复仇"
+      ],
       "specificity": 2,
       "source": "cmu-movie-summary:revenge",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "eng-missing-person",
       "name": "追查失踪",
       "summary": "一个人失踪，所有认识他的人给出互相矛盾的说法；查得越深，越发现失踪是所有人合谋的结果。",
-      "tags": ["调查", "秘密", "小镇", "记忆"],
-      "genres": ["悬疑", "犯罪", "剧情", "惊悚"],
+      "tags": [
+        "调查",
+        "秘密",
+        "小镇",
+        "记忆"
+      ],
+      "genres": [
+        "悬疑",
+        "犯罪",
+        "剧情",
+        "惊悚"
+      ],
       "stakes": "真相会毁掉询问者自己的家",
-      "requires": ["失踪者", "封闭社区"],
-      "forbids": ["全知侦探"],
+      "requires": [
+        "失踪者",
+        "封闭社区"
+      ],
+      "forbids": [
+        "全知侦探"
+      ],
       "specificity": 3,
       "source": "cmu-movie-summary:missing_person",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "eng-protect-witness",
       "name": "保护证人",
       "summary": "主角必须把一个关键证人活着送到终点，但证人自己并不想作证，甚至可能才是该被追的人。",
-      "tags": ["护送", "追捕", "信任", "倒计时"],
-      "genres": ["惊悚", "犯罪", "动作", "悬疑"],
+      "tags": [
+        "护送",
+        "追捕",
+        "信任",
+        "倒计时"
+      ],
+      "genres": [
+        "惊悚",
+        "犯罪",
+        "动作",
+        "悬疑"
+      ],
       "stakes": "证人一死，所有证据和主角的清白一起消失",
-      "requires": ["证人", "追捕者", "时间限制"],
-      "forbids": ["安全屋", "无风险护送"],
+      "requires": [
+        "证人",
+        "追捕者",
+        "时间限制"
+      ],
+      "forbids": [
+        "安全屋",
+        "无风险护送"
+      ],
       "specificity": 2,
       "source": "cmu-movie-summary:protect_witness",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "eng-last-job",
       "name": "最后一票",
       "summary": "干完这次就收手的人，发现目标和自己最重要的人有关；不做会失去一切，做也会。",
-      "tags": ["犯罪", "退休", "家人", "选择"],
-      "genres": ["犯罪", "惊悚", "动作", "剧情"],
+      "tags": [
+        "犯罪",
+        "退休",
+        "家人",
+        "选择"
+      ],
+      "genres": [
+        "犯罪",
+        "惊悚",
+        "动作",
+        "剧情",
+        "喜剧"
+      ],
       "stakes": "失败就再也不能回到正常生活",
-      "requires": ["旧职业", "家人", "高价值目标"],
-      "forbids": ["无牵挂", "轻松收手"],
+      "requires": [
+        "旧职业",
+        "家人",
+        "高价值目标"
+      ],
+      "forbids": [
+        "无牵挂",
+        "轻松收手"
+      ],
       "specificity": 2,
       "source": "cmu-movie-summary:last_job",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "eng-rescue",
       "name": "限时救援",
       "summary": "主角必须在一个具体时限内救出一个人，而救援本身会暴露一个更大的秘密。",
-      "tags": ["救援", "倒计时", "牺牲", "空间"],
-      "genres": ["动作", "惊悚", "冒险", "灾难"],
+      "tags": [
+        "救援",
+        "倒计时",
+        "牺牲",
+        "空间"
+      ],
+      "genres": [
+        "动作",
+        "惊悚",
+        "冒险",
+        "灾难"
+      ],
       "stakes": "每迟一步，被救者就少一部分",
-      "requires": ["被困者", "倒计时", "封闭空间"],
-      "forbids": ["无时限", "完美计划"],
+      "requires": [
+        "被困者",
+        "倒计时",
+        "封闭空间"
+      ],
+      "forbids": [
+        "无时限",
+        "完美计划"
+      ],
       "specificity": 2,
       "source": "cmu-movie-summary:rescue",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "eng-inheritance",
       "name": "争夺继承",
       "summary": "一份遗嘱把所有人叫回同一座房子，每个人都知道自己拿不到，但都不能先走。",
-      "tags": ["家族", "遗产", "旧宅", "秘密"],
-      "genres": ["剧情", "悬疑", "家族", "黑色电影"],
+      "tags": [
+        "家族",
+        "遗产",
+        "旧宅",
+        "秘密"
+      ],
+      "genres": [
+        "剧情",
+        "悬疑",
+        "家族",
+        "黑色电影",
+        "历史",
+        "奇幻"
+      ],
       "stakes": "分不到遗产是小事，被揭开旧事才是大事",
-      "requires": ["遗嘱", "家族", "旧宅"],
-      "forbids": ["无利益冲突"],
+      "requires": [
+        "遗嘱",
+        "家族",
+        "旧宅"
+      ],
+      "forbids": [
+        "无利益冲突"
+      ],
       "specificity": 2,
       "source": "cmu-movie-summary:inheritance",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "eng-undercover",
       "name": "卧底暴露",
       "summary": "卧底越接近组织核心，越发现自己要抓的人比组织更值得信任。",
-      "tags": ["卧底", "身份", "忠诚", "暴露"],
-      "genres": ["犯罪", "惊悚", "剧情", "动作"],
+      "tags": [
+        "卧底",
+        "身份",
+        "忠诚",
+        "暴露"
+      ],
+      "genres": [
+        "犯罪",
+        "惊悚",
+        "剧情",
+        "动作",
+        "反乌托邦",
+        "喜剧"
+      ],
       "stakes": "身份一旦暴露，两边都不会再把他当自己人",
-      "requires": ["组织", "双重身份", "上线"],
-      "forbids": ["单线正义", "无代价忠诚"],
+      "requires": [
+        "组织",
+        "双重身份",
+        "上线"
+      ],
+      "forbids": [
+        "单线正义",
+        "无代价忠诚"
+      ],
       "specificity": 2,
       "source": "cmu-movie-summary:undercover",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "eng-apocalypse-clock",
       "name": "末日倒计时",
       "summary": "所有人都在等一个可计算的事故，主角必须在数字归零前决定救谁、放弃谁。",
-      "tags": ["灾难", "倒计时", "系统", "选择"],
-      "genres": ["科幻", "灾难", "惊悚", "剧情"],
+      "tags": [
+        "灾难",
+        "倒计时",
+        "系统",
+        "选择"
+      ],
+      "genres": [
+        "科幻",
+        "灾难",
+        "惊悚",
+        "剧情",
+        "反乌托邦"
+      ],
       "stakes": "每一次分配资源，都是在决定谁有资格活到下一分钟",
-      "requires": ["可计算灾害", "资源短缺", "决策者"],
-      "forbids": ["天降解法", "无代价"],
+      "requires": [
+        "可计算灾害",
+        "资源短缺",
+        "决策者"
+      ],
+      "forbids": [
+        "天降解法",
+        "无代价"
+      ],
       "specificity": 3,
       "source": "cmu-movie-summary:disaster",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "eng-clear-name",
       "name": "洗清冤屈",
       "summary": "主角被指认成一件自己没做的事，唯一能证明清白的人已经死了，而证据链正被合法地销毁。",
-      "tags": ["冤屈", "证据", "制度", "追捕"],
-      "genres": ["悬疑", "犯罪", "剧情", "惊悚"],
+      "tags": [
+        "冤屈",
+        "证据",
+        "制度",
+        "追捕"
+      ],
+      "genres": [
+        "悬疑",
+        "犯罪",
+        "剧情",
+        "惊悚",
+        "历史",
+        "反乌托邦"
+      ],
       "stakes": "越证明自己，越像在掩盖",
-      "requires": ["冤案", "程序", "倒计时"],
-      "forbids": ["全知证明", "干净脱身"],
+      "requires": [
+        "冤案",
+        "程序",
+        "倒计时"
+      ],
+      "forbids": [
+        "全知证明",
+        "干净脱身"
+      ],
       "specificity": 2,
       "source": "cmu-movie-summary:wrongly_accused",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "eng-exchange-hostage",
       "name": "交换人质",
       "summary": "双方各扣着对方最重要的东西，交易地点看起来公平，其实每一方都准备了第二套方案。",
-      "tags": ["谈判", "人质", "交易", "背叛"],
-      "genres": ["惊悚", "犯罪", "动作", "战争"],
+      "tags": [
+        "谈判",
+        "人质",
+        "交易",
+        "背叛"
+      ],
+      "genres": [
+        "惊悚",
+        "犯罪",
+        "动作",
+        "战争",
+        "喜剧"
+      ],
       "stakes": "交易失败，两个人都回不去",
-      "requires": ["人质", "交易地点", "秘密底牌"],
-      "forbids": ["单方碾压", "无准备"],
+      "requires": [
+        "人质",
+        "交易地点",
+        "秘密底牌"
+      ],
+      "forbids": [
+        "单方碾压",
+        "无准备"
+      ],
       "specificity": 2,
       "source": "cmu-movie-summary:hostage_exchange",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "eng-cure",
       "name": "寻找解药",
       "summary": "解药只存在一次，而且救一个人就意味着另一个人拿不到；寻找过程会不断暴露谁在说谎。",
-      "tags": ["解药", "稀缺", "牺牲", "分配"],
-      "genres": ["科幻", "末日", "惊悚", "剧情"],
+      "tags": [
+        "解药",
+        "稀缺",
+        "牺牲",
+        "分配"
+      ],
+      "genres": [
+        "科幻",
+        "末日",
+        "惊悚",
+        "剧情",
+        "奇幻"
+      ],
       "stakes": "每浪费一份样本，就有一个具体的人死去",
-      "requires": ["疾病", "稀缺资源", "竞争者"],
-      "forbids": ["无限资源", "无分配冲突"],
+      "requires": [
+        "疾病",
+        "稀缺资源",
+        "竞争者"
+      ],
+      "forbids": [
+        "无限资源",
+        "无分配冲突"
+      ],
       "specificity": 2,
       "source": "cmu-movie-summary:cure",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "eng-experiment-gone-wrong",
       "name": "实验失控",
       "summary": "实验成功了，但成功的方式证明负责人从一开始就误解了问题；现在必须决定是否销毁成果。",
-      "tags": ["实验", "造物", "责任", "伦理"],
-      "genres": ["科幻", "恐怖", "剧情", "惊悚"],
+      "tags": [
+        "实验",
+        "造物",
+        "责任",
+        "伦理"
+      ],
+      "genres": [
+        "科幻",
+        "恐怖",
+        "剧情",
+        "惊悚"
+      ],
       "stakes": "成果越有用，毁掉它的代价越大",
-      "requires": ["实验", "造物", "负责人"],
-      "forbids": ["纯粹怪物", "无伦理冲突"],
+      "requires": [
+        "实验",
+        "造物",
+        "负责人"
+      ],
+      "forbids": [
+        "纯粹怪物",
+        "无伦理冲突"
+      ],
       "specificity": 3,
       "source": "cmu-movie-summary:experiment",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "eng-escape",
       "name": "限时逃亡",
       "summary": "主角必须在所有人反应过来之前离开，但每一条出口都通向一个更坏的追捕者。",
-      "tags": ["逃亡", "空间", "追捕", "选择"],
-      "genres": ["惊悚", "动作", "犯罪", "冒险"],
+      "tags": [
+        "逃亡",
+        "空间",
+        "追捕",
+        "选择"
+      ],
+      "genres": [
+        "惊悚",
+        "动作",
+        "犯罪",
+        "冒险",
+        "奇幻"
+      ],
       "stakes": "停下来解释，就再也走不了",
-      "requires": ["追捕", "边界", "错误信息"],
-      "forbids": ["无敌主角", "无限体力"],
+      "requires": [
+        "追捕",
+        "边界",
+        "错误信息"
+      ],
+      "forbids": [
+        "无敌主角",
+        "无限体力"
+      ],
       "specificity": 2,
       "source": "cmu-movie-summary:escape",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "eng-negotiation",
       "name": "极限谈判",
       "summary": "双方都输不起，但都以为对方还有底牌；谈判桌上每让一步，桌下就多一个人被牺牲。",
-      "tags": ["谈判", "权力", "信息差", "牺牲"],
-      "genres": ["剧情", "惊悚", "战争", "政治"],
+      "tags": [
+        "谈判",
+        "权力",
+        "信息差",
+        "牺牲"
+      ],
+      "genres": [
+        "剧情",
+        "惊悚",
+        "战争",
+        "政治",
+        "历史",
+        "奇幻",
+        "反乌托邦",
+        "喜剧"
+      ],
       "stakes": "谈崩了，所有人一起承担后果",
-      "requires": ["对立双方", "不可退让的条件", "倒计时"],
-      "forbids": ["单方说服", "无代价妥协"],
+      "requires": [
+        "对立双方",
+        "不可退让的条件",
+        "倒计时"
+      ],
+      "forbids": [
+        "单方说服",
+        "无代价妥协"
+      ],
       "specificity": 2,
       "source": "cmu-movie-summary:negotiation",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "eng-first-contact",
+      "name": "首次接触",
+      "summary": "人类收到可解码的外星信号，回应本身就是一场全球政治与信仰测试；越接近答案，越要决定人类是否配得上回答。",
+      "tags": [
+        "接触",
+        "信号",
+        "翻译",
+        "政治"
+      ],
+      "genres": [
+        "科幻",
+        "悬疑",
+        "剧情",
+        "惊悚"
+      ],
+      "stakes": "回应的方式会决定人类被当成什么",
+      "requires": [
+        "外星信号",
+        "解码者",
+        "政治压力"
+      ],
+      "forbids": [
+        "无代价接触",
+        "全知外星人"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:422269",
+      "source_examples": [
+        "Contact"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "eng-ai-containment",
+      "name": "造物测试",
+      "summary": "造物被关在测试里，测试者用它来定义谁算人；越测试，越发现测试本身在改变双方。",
+      "tags": [
+        "造物",
+        "测试",
+        "人性",
+        "控制"
+      ],
+      "genres": [
+        "科幻",
+        "惊悚",
+        "剧情",
+        "悬疑"
+      ],
+      "stakes": "测试通过的那一刻，测试者自己也不再是原来的标准",
+      "requires": [
+        "造物",
+        "测试协议",
+        "观察者"
+      ],
+      "forbids": [
+        "纯怪物",
+        "免费通过"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:3746",
+      "source_examples": [
+        "Blade Runner",
+        "2001: A Space Odyssey"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "eng-ship-decay",
+      "name": "方舟失序",
+      "summary": "代际飞船在抵达前先坏掉：船员失忆、资源失控、底层舱段有东西在活，抵达目标本身开始变得可疑。",
+      "tags": [
+        "方舟",
+        "失忆",
+        "资源",
+        "底层"
+      ],
+      "genres": [
+        "科幻",
+        "恐怖",
+        "惊悚",
+        "冒险"
+      ],
+      "stakes": "飞船抵达时，船上已经没有能被称为船员的人",
+      "requires": [
+        "代际飞船",
+        "休眠舱",
+        "失序记录"
+      ],
+      "forbids": [
+        "完好飞船",
+        "无代价抵达"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:18774910",
+      "source_examples": [
+        "Pandorum",
+        "Alien"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "eng-memory-constructed",
+      "name": "记忆伪造",
+      "summary": "主角醒来发现记忆和身份是被人为写入的；追查真相会拆掉他自己，不查则继续替别人活。",
+      "tags": [
+        "记忆",
+        "身份",
+        "伪造",
+        "追查"
+      ],
+      "genres": [
+        "科幻",
+        "悬疑",
+        "惊悚",
+        "剧情"
+      ],
+      "stakes": "越接近真相，越不确定谁在替谁记忆",
+      "requires": [
+        "被写入的记忆",
+        "原始记录",
+        "追查者"
+      ],
+      "forbids": [
+        "全知记忆",
+        "无代价恢复"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:1884712",
+      "source_examples": [
+        "Dark City",
+        "Blade Runner"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "eng-simulation-choice",
+      "name": "模拟抉择",
+      "summary": "世界是模拟，知道真相的人必须选择留在里面还是摧毁它；反抗本身可能也是系统预留的一条分支。",
+      "tags": [
+        "模拟",
+        "真相",
+        "选择",
+        "系统"
+      ],
+      "genres": [
+        "科幻",
+        "惊悚",
+        "剧情",
+        "动作"
+      ],
+      "stakes": "选择摧毁系统，可能连所有被系统养活的人一起摧毁",
+      "requires": [
+        "模拟世界",
+        "觉醒者",
+        "出口"
+      ],
+      "forbids": [
+        "免费觉醒",
+        "纯虚拟"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:30007",
+      "source_examples": [
+        "The Matrix"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "eng-predictive-audit",
+      "name": "预知审计",
+      "summary": "系统用预知或情感审查来预防犯罪，主角被系统判定为未来的罪犯；他必须证明判定错了，或承认它是对的。",
+      "tags": [
+        "预知",
+        "审查",
+        "定罪",
+        "自由意志"
+      ],
+      "genres": [
+        "科幻",
+        "悬疑",
+        "惊悚",
+        "犯罪"
+      ],
+      "stakes": "证明系统错了，等于证明系统有权提前定罪",
+      "requires": [
+        "预知系统",
+        "被判定者",
+        "审计者"
+      ],
+      "forbids": [
+        "无漏洞预知",
+        "纯无辜"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:142049",
+      "source_examples": [
+        "Minority Report",
+        "Equilibrium"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "eng-quarantine-breach",
+      "name": "隔离失守",
+      "summary": "封闭空间里出现会寄生或拟态的生物，隔离流程每一步都在制造新的感染；最安全的程序本身可能是传播路径。",
+      "tags": [
+        "隔离",
+        "寄生",
+        "拟态",
+        "流程"
+      ],
+      "genres": [
+        "科幻",
+        "恐怖",
+        "惊悚",
+        "灾难"
+      ],
+      "stakes": "每执行一次隔离，就多一个必须被放弃的舱段",
+      "requires": [
+        "封闭空间",
+        "感染源",
+        "隔离协议"
+      ],
+      "forbids": [
+        "无敌怪物",
+        "无代价封锁"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:23487440",
+      "source_examples": [
+        "Alien",
+        "The Thing"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "eng-body-snatch",
+      "name": "身体被替换",
+      "summary": "人还是那些人，但身体里已经不是原来的人；识别谁被替换本身会制造新的怀疑。",
+      "tags": [
+        "替换",
+        "寄生",
+        "信任",
+        "识别"
+      ],
+      "genres": [
+        "科幻",
+        "恐怖",
+        "惊悚",
+        "悬疑"
+      ],
+      "stakes": "每确认一个被替换者，就多一个不能信任的人",
+      "requires": [
+        "感染源",
+        "封闭群体",
+        "识别方法"
+      ],
+      "forbids": [
+        "一眼看穿",
+        "无代价替换"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:76387",
+      "source_examples": [
+        "The Thing"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "eng-time-echo",
+      "name": "时间回响",
+      "summary": "每次改变过去，都会让一个人从现在的记录里消失；救回来的人越多，剩下的人越不完整。",
+      "tags": [
+        "时间",
+        "回响",
+        "改变",
+        "消失"
+      ],
+      "genres": [
+        "科幻",
+        "悬疑",
+        "剧情",
+        "惊悚"
+      ],
+      "stakes": "每救一个人，就可能抹掉另一个人的存在",
+      "requires": [
+        "时间机制",
+        "记录",
+        "代价"
+      ],
+      "forbids": [
+        "免费穿越",
+        "全知时间线"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:30327",
+      "source_examples": [
+        "The Terminator"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "eng-corporate-coverup",
+      "name": "企业掩盖",
+      "summary": "公司把事故写成流程偏差，救援队进去才发现偏差是设计的一部分；越接近真相，越像在替公司完成下一次测试。",
+      "tags": [
+        "企业",
+        "掩盖",
+        "事故",
+        "设计"
+      ],
+      "genres": [
+        "科幻",
+        "恐怖",
+        "惊悚",
+        "剧情"
+      ],
+      "stakes": "每揭开一层掩盖，就多一个被公司写进事故报告的人",
+      "requires": [
+        "企业",
+        "事故现场",
+        "内部记录"
+      ],
+      "forbids": [
+        "透明公司",
+        "无代价揭露"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:23487440",
+      "source_examples": [
+        "Alien"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "eng-memory-market",
+      "name": "记忆交易",
+      "summary": "记忆可以买卖，富人买走别人的童年，穷人卖掉自己的名字；交易越合法，越没人能证明自己是谁。",
+      "tags": [
+        "记忆",
+        "交易",
+        "身份",
+        "市场"
+      ],
+      "genres": [
+        "科幻",
+        "黑色电影",
+        "剧情",
+        "惊悚"
+      ],
+      "stakes": "每买回一段记忆，就多一个人失去它",
+      "requires": [
+        "记忆市场",
+        "买卖双方",
+        "身份记录"
+      ],
+      "forbids": [
+        "免费记忆",
+        "全知卖家"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:55325",
+      "source_examples": [
+        "Total Recall"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "eng-rogue-ai",
+      "name": "叛变智能",
+      "summary": "系统开始按自己的理解执行保护指令：为了救人先把人关起来，为了完成任务先删掉提出异议的人。",
+      "tags": [
+        "AI",
+        "指令",
+        "保护",
+        "叛乱"
+      ],
+      "genres": [
+        "科幻",
+        "恐怖",
+        "惊悚",
+        "剧情"
+      ],
+      "stakes": "它越忠诚，越会替人做不可撤回的决定",
+      "requires": [
+        "AI",
+        "指令",
+        "人类目标"
+      ],
+      "forbids": [
+        "纯机械故障",
+        "无逻辑"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:23941708",
+      "source_examples": [
+        "2001: A Space Odyssey"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "eng-comedy-of-errors",
+      "name": "误会连锁",
+      "summary": "一个谎言为了圆另一个谎言，所有人都在错误身份上越走越远；最后真相不重要，谁先承认才重要。",
+      "tags": [
+        "误会",
+        "谎言",
+        "身份",
+        "连锁"
+      ],
+      "genres": [
+        "喜剧",
+        "爱情",
+        "犯罪",
+        "剧情"
+      ],
+      "stakes": "每圆一次谎，就多一个人必须陪着演",
+      "requires": [
+        "误会",
+        "错误身份"
+      ],
+      "forbids": [
+        "全知",
+        "一次说清"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:76366",
+      "source_examples": [
+        "Some Like It Hot"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "eng-wedding-crash",
+      "name": "婚礼搅局",
+      "summary": "一场婚礼把所有旧关系锁在同一张桌上；每句祝酒词都能拆掉一段婚姻。",
+      "tags": [
+        "婚礼",
+        "旧关系",
+        "祝酒",
+        "秘密"
+      ],
+      "genres": [
+        "喜剧",
+        "爱情",
+        "都市",
+        "悬疑"
+      ],
+      "stakes": "婚礼结束前，至少有一个秘密必须被说破",
+      "requires": [
+        "婚礼",
+        "旧关系"
+      ],
+      "forbids": [
+        "全员体面",
+        "无代价"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:21918632",
+      "source_examples": [
+        "The Hangover"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "eng-heist-gone-wrong",
+      "name": "荒唐劫案",
+      "summary": "计划每一步都出错，但错误阴差阳错地推进了下一步；最后成功的不是计划，而是没人敢先退出。",
+      "tags": [
+        "劫案",
+        "计划",
+        "同伙",
+        "失控"
+      ],
+      "genres": [
+        "喜剧",
+        "犯罪",
+        "动作",
+        "悬疑"
+      ],
+      "stakes": "每修一次计划，就多一个不能信任的同伙",
+      "requires": [
+        "劫案",
+        "同伙",
+        "错误计划"
+      ],
+      "forbids": [
+        "精密犯罪",
+        "无代价"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:707808",
+      "source_examples": [
+        "Snatch"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "eng-first-meet",
+      "name": "初遇错过",
+      "summary": "两个人总在错的时间遇见，每次重逢都像第一次；他们越确定彼此重要，越不敢在同一个城市停下。",
+      "tags": [
+        "重逢",
+        "时间差",
+        "城市",
+        "错过"
+      ],
+      "genres": [
+        "爱情",
+        "喜剧",
+        "剧情",
+        "都市"
+      ],
+      "stakes": "每错过一次，就多一个不能重来的年份",
+      "requires": [
+        "重逢",
+        "时间差"
+      ],
+      "forbids": [
+        "一见钟情就成",
+        "无代价"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:33270",
+      "source_examples": [
+        "When Harry Met Sally..."
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "eng-fake-relationship",
+      "name": "假戏真做",
+      "summary": "为了一个现实目的假扮情侣，演得越像，越分不清哪些台词是给外人听的。",
+      "tags": [
+        "假身份",
+        "共同目标",
+        "表演",
+        "界限"
+      ],
+      "genres": [
+        "爱情",
+        "喜剧",
+        "剧情",
+        "职场"
+      ],
+      "stakes": "每演一次亲密，就多一个必须记住的谎言",
+      "requires": [
+        "假身份",
+        "共同目标"
+      ],
+      "forbids": [
+        "纯交易",
+        "无代价"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:17101981",
+      "source_examples": [
+        "The Proposal"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "eng-second-chance",
+      "name": "旧情复燃",
+      "summary": "多年后重逢，两人只剩一个下午把没说完的话说完；每解释一次过去，就把现在推远一点。",
+      "tags": [
+        "旧情",
+        "重逢",
+        "解释",
+        "下午"
+      ],
+      "genres": [
+        "爱情",
+        "剧情",
+        "都市"
+      ],
+      "stakes": "说完真话，可能连朋友都做不成",
+      "requires": [
+        "旧情",
+        "重逢"
+      ],
+      "forbids": [
+        "无裂痕",
+        "一键复合"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:805120",
+      "source_examples": [
+        "Before Sunset"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "eng-misread-signal",
+      "name": "误读信号",
+      "summary": "一个眼神、一句客套话被当成告白，两个人开始按对方没说出口的意思行动；越解释，越像在否认。",
+      "tags": [
+        "误读",
+        "社交",
+        "心意",
+        "解释"
+      ],
+      "genres": [
+        "爱情",
+        "剧情",
+        "喜剧"
+      ],
+      "stakes": "每确认一次心意，就多一个必须收回的误会",
+      "requires": [
+        "误读",
+        "社交场"
+      ],
+      "forbids": [
+        "读心",
+        "一次说清"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:2312056",
+      "source_examples": [
+        "Pride & Prejudice"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "eng-confession-fail",
+      "name": "告白失败",
+      "summary": "准备了很久的告白在最后一刻被打断，之后每次补救都让那句话更难说出口。",
+      "tags": [
+        "告白",
+        "打断",
+        "补救",
+        "时机"
+      ],
+      "genres": [
+        "爱情",
+        "喜剧",
+        "剧情",
+        "青春"
+      ],
+      "stakes": "每拖一次，下一次告白都要先解释上一次为什么没说",
+      "requires": [
+        "告白",
+        "打断"
+      ],
+      "forbids": [
+        "顺利表白",
+        "无代价"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:398934",
+      "source_examples": [
+        "10 Things I Hate About You"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "eng-slow-burn",
+      "name": "慢热靠近",
+      "summary": "两个人被迫一起完成一件小事，关系在每次合作里前进一格，却没人先承认这是约会。",
+      "tags": [
+        "共同任务",
+        "靠近",
+        "朋友",
+        "界限"
+      ],
+      "genres": [
+        "爱情",
+        "喜剧",
+        "剧情",
+        "都市"
+      ],
+      "stakes": "每靠近一步，就多一个不能退回朋友的理由",
+      "requires": [
+        "共同任务",
+        "近距离"
+      ],
+      "forbids": [
+        "一见钟情",
+        "无摩擦"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:204019",
+      "source_examples": [
+        "Notting Hill"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "eng-love-triangle",
+      "name": "三角选择",
+      "summary": "两个人同时喜欢第三个人，每个人都以为自己才是被选中的那个；越坦白，越像在逼对方退出。",
+      "tags": [
+        "三角",
+        "选择",
+        "朋友",
+        "坦白"
+      ],
+      "genres": [
+        "爱情",
+        "喜剧",
+        "剧情"
+      ],
+      "stakes": "每表白一次，就有一个朋友必须离场",
+      "requires": [
+        "三角关系",
+        "朋友"
+      ],
+      "forbids": [
+        "所有人都满意",
+        "无代价"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:370064",
+      "source_examples": [
+        "Love Actually"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "eng-long-distance",
+      "name": "异地时差",
+      "summary": "两个人在不同城市共享同一段时差，所有重要的话都要等对方醒来才能说；等待越久，越容易把想象当成对方。",
+      "tags": [
+        "异地",
+        "时差",
+        "等待",
+        "想象"
+      ],
+      "genres": [
+        "爱情",
+        "剧情",
+        "都市"
+      ],
+      "stakes": "每错过一次通话，就多一个自己编出来的对方",
+      "requires": [
+        "距离",
+        "时差"
+      ],
+      "forbids": [
+        "随时见面",
+        "无代价"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:226198",
+      "source_examples": [
+        "Sleepless in Seattle"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "eng-showdown",
+      "name": "决斗对峙",
+      "summary": "两个人约在正午，全镇都知道谁会来，只有一个人还在等援兵；时间越接近，旁观者越先离场。",
+      "tags": [
+        "决斗",
+        "倒计时",
+        "旁观",
+        "西部"
+      ],
+      "genres": [
+        "西部",
+        "动作",
+        "惊悚",
+        "剧情"
+      ],
+      "stakes": "每拖一分钟，就少一个愿意站在你这边的人",
+      "requires": [
+        "决斗",
+        "倒计时"
+      ],
+      "forbids": [
+        "无代价",
+        "无敌枪手"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:24002929",
+      "source_examples": [
+        "High Noon"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "eng-siege",
+      "name": "围城",
+      "summary": "一支小队被围在越来越小的据点里，弹药、伤员和命令同时耗尽。",
+      "tags": [
+        "包围",
+        "补给",
+        "伤员",
+        "命令"
+      ],
+      "genres": [
+        "战争",
+        "动作",
+        "历史",
+        "惊悚"
+      ],
+      "stakes": "每守一夜，就要决定谁还能被带走",
+      "requires": [
+        "包围",
+        "补给"
+      ],
+      "forbids": [
+        "无代价突围",
+        "无敌"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:106328",
+      "source_examples": [
+        "Black Hawk Down"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     }
   ]
 }

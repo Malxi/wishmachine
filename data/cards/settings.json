@@ -7,8 +7,23 @@
       "id": "set-border-town",
       "name": "灰雾边城",
       "summary": "一座靠边贸和检查站活着的城，所有人都知道有些货不能问来路。",
-      "tags": ["边境", "检查站", "灰雾", "贸易"],
-      "genres": ["科幻", "末日", "犯罪", "西部"],
+      "tags": [
+        "边境",
+        "检查站",
+        "灰雾",
+        "贸易"
+      ],
+      "genres": [
+        "科幻",
+        "末日",
+        "犯罪",
+        "西部",
+        "爱情",
+        "动作",
+        "喜剧",
+        "反乌托邦",
+        "战争"
+      ],
       "specificity": 3,
       "source": "curated",
       "license": "MIT"
@@ -17,8 +32,18 @@
       "id": "set-isolated-ship",
       "name": "封闭孤船",
       "summary": "一艘回不去的船，资源按岗位分配，底舱的人开始怀疑航行本身是个谎言。",
-      "tags": ["封闭空间", "航海", "资源", "等级"],
-      "genres": ["科幻", "惊悚", "冒险", "灾难"],
+      "tags": [
+        "封闭空间",
+        "航海",
+        "资源",
+        "等级"
+      ],
+      "genres": [
+        "科幻",
+        "惊悚",
+        "冒险",
+        "灾难"
+      ],
       "specificity": 3,
       "source": "gutenberg:moby-dick",
       "license": "public domain (inspired by Project Gutenberg)"
@@ -27,8 +52,19 @@
       "id": "set-vertical-city",
       "name": "垂直城市",
       "summary": "城市按海拔分层，越往上空气越好，电梯是唯一合法的跨层通道。",
-      "tags": ["阶层", "城市", "垂直", "通道"],
-      "genres": ["科幻", "反乌托邦", "犯罪", "剧情"],
+      "tags": [
+        "阶层",
+        "城市",
+        "垂直",
+        "通道"
+      ],
+      "genres": [
+        "科幻",
+        "反乌托邦",
+        "犯罪",
+        "剧情",
+        "动作"
+      ],
       "specificity": 3,
       "source": "curated",
       "license": "MIT"
@@ -37,8 +73,21 @@
       "id": "set-abandoned-plant",
       "name": "废弃工厂",
       "summary": "停产多年的工厂还在半夜开工，附近的人都说听见自己失踪亲人的声音。",
-      "tags": ["废墟", "工业", "失踪", "声音"],
-      "genres": ["恐怖", "悬疑", "惊悚", "剧情"],
+      "tags": [
+        "废墟",
+        "工业",
+        "失踪",
+        "声音"
+      ],
+      "genres": [
+        "恐怖",
+        "悬疑",
+        "惊悚",
+        "剧情",
+        "动作",
+        "反乌托邦",
+        "战争"
+      ],
       "specificity": 2,
       "source": "curated",
       "license": "MIT"
@@ -47,28 +96,60 @@
       "id": "set-frontier-station",
       "name": "边境驿站",
       "summary": "一条铁路的尽头，只有一间驿站、一口井和一本登记簿；每个住客都在等下一班车。",
-      "tags": ["边境", "驿站", "等待", "登记"],
-      "genres": ["西部", "剧情", "悬疑", "战争"],
+      "tags": [
+        "边境",
+        "驿站",
+        "等待",
+        "登记"
+      ],
+      "genres": [
+        "西部",
+        "剧情",
+        "悬疑",
+        "战争"
+      ],
       "specificity": 2,
       "source": "cmu-movie-summary:western",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "set-colony-ship",
       "name": "殖民星舰",
       "summary": "飞了三十年的殖民船，乘客不知道船长已经换了四次，也不知道目的地是否还在。",
-      "tags": ["星舰", "殖民", "代际", "谎言"],
-      "genres": ["科幻", "冒险", "剧情", "惊悚"],
+      "tags": [
+        "星舰",
+        "殖民",
+        "代际",
+        "谎言"
+      ],
+      "genres": [
+        "科幻",
+        "冒险",
+        "剧情",
+        "惊悚",
+        "动作",
+        "反乌托邦"
+      ],
       "specificity": 3,
       "source": "cmu-movie-summary:science_fiction",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "set-dynasty-archive",
       "name": "旧王朝档案馆",
       "summary": "王朝已经亡了，档案馆还在按旧规矩编目；新政权每年派人来烧一批，又悄悄抄走一批。",
-      "tags": ["档案", "王朝", "记忆", "官僚"],
-      "genres": ["历史", "奇幻", "悬疑", "剧情"],
+      "tags": [
+        "档案",
+        "王朝",
+        "记忆",
+        "官僚"
+      ],
+      "genres": [
+        "历史",
+        "奇幻",
+        "悬疑",
+        "剧情"
+      ],
       "specificity": 3,
       "source": "curated",
       "license": "MIT"
@@ -77,28 +158,62 @@
       "id": "set-capital-city",
       "name": "资本都市",
       "summary": "一座所有服务都能明码标价的城市，连道歉和葬礼都有套餐。",
-      "tags": ["资本", "城市", "交易", "体面"],
-      "genres": ["犯罪", "剧情", "职场", "科幻"],
+      "tags": [
+        "资本",
+        "城市",
+        "交易",
+        "体面"
+      ],
+      "genres": [
+        "犯罪",
+        "剧情",
+        "职场",
+        "科幻",
+        "爱情",
+        "动作",
+        "喜剧",
+        "反乌托邦"
+      ],
       "specificity": 2,
       "source": "cmu-movie-summary:crime",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "set-shelter",
       "name": "末日避难所",
       "summary": "地下避难所按贡献分配氧气，墙上的倒计时已经停了三年，没有人敢问为什么。",
-      "tags": ["末日", "避难所", "资源", "倒计时"],
-      "genres": ["科幻", "末日", "惊悚", "剧情"],
+      "tags": [
+        "末日",
+        "避难所",
+        "资源",
+        "倒计时"
+      ],
+      "genres": [
+        "科幻",
+        "末日",
+        "惊悚",
+        "剧情"
+      ],
       "specificity": 3,
       "source": "cmu-movie-summary:post_apocalyptic",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "set-border-court",
       "name": "边境法庭",
       "summary": "管辖模糊的边境法庭，法官、翻译和被告都可能是同一个人换的衣服。",
-      "tags": ["法庭", "边境", "翻译", "身份"],
-      "genres": ["剧情", "犯罪", "政治", "历史"],
+      "tags": [
+        "法庭",
+        "边境",
+        "翻译",
+        "身份"
+      ],
+      "genres": [
+        "剧情",
+        "犯罪",
+        "政治",
+        "历史"
+      ],
       "specificity": 2,
       "source": "curated",
       "license": "MIT"
@@ -107,8 +222,20 @@
       "id": "set-island-sanatorium",
       "name": "孤岛疗养院",
       "summary": "只接收“记不清自己是谁”的病人，岛上的工作人员从不交换姓名。",
-      "tags": ["孤岛", "疗养院", "记忆", "封闭"],
-      "genres": ["悬疑", "恐怖", "剧情", "惊悚"],
+      "tags": [
+        "孤岛",
+        "疗养院",
+        "记忆",
+        "封闭"
+      ],
+      "genres": [
+        "悬疑",
+        "恐怖",
+        "剧情",
+        "惊悚",
+        "爱情",
+        "喜剧"
+      ],
       "specificity": 3,
       "source": "gutenberg:the-island-of-doctor-moreau",
       "license": "public domain (inspired by Project Gutenberg)"
@@ -117,11 +244,348 @@
       "id": "set-underground-market",
       "name": "地下市场",
       "summary": "只收记忆和名字的市场，摊位按“你愿意忘掉什么”排序。",
-      "tags": ["市场", "交易", "记忆", "地下"],
-      "genres": ["奇幻", "科幻", "悬疑", "犯罪"],
+      "tags": [
+        "市场",
+        "交易",
+        "记忆",
+        "地下"
+      ],
+      "genres": [
+        "奇幻",
+        "科幻",
+        "悬疑",
+        "犯罪",
+        "动作",
+        "喜剧",
+        "反乌托邦"
+      ],
       "specificity": 3,
       "source": "curated",
       "license": "MIT"
+    },
+    {
+      "id": "set-derelict-generation-ship",
+      "name": "崩坏代际船",
+      "summary": "一艘抵达前就失去船员的代际飞船，舱段按休眠批次分区，越往下越像另一个时代；航行日志还在自动更新。",
+      "tags": [
+        "代际船",
+        "休眠",
+        "失序",
+        "底层"
+      ],
+      "genres": [
+        "科幻",
+        "恐怖",
+        "惊悚",
+        "冒险"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:18774910",
+      "source_examples": [
+        "Pandorum"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "set-orbital-station",
+      "name": "轨道孤站",
+      "summary": "绕行星运行的孤立空间站，值班员靠日志和模拟信号维持日常；站上多出一个人时，没人能确认谁先到。",
+      "tags": [
+        "空间站",
+        "孤独",
+        "日志",
+        "复制"
+      ],
+      "genres": [
+        "科幻",
+        "悬疑",
+        "剧情",
+        "惊悚"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:20348262",
+      "source_examples": [
+        "Moon",
+        "2001: A Space Odyssey"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "set-radio-array",
+      "name": "荒原射电阵列",
+      "summary": "建在荒原上的巨型射电阵列，白天是科研设施，夜里成了等待回应的祭坛；预算和政治比外星信号更早抵达。",
+      "tags": [
+        "射电",
+        "荒原",
+        "信号",
+        "政治"
+      ],
+      "genres": [
+        "科幻",
+        "剧情",
+        "悬疑",
+        "政治"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:422269",
+      "source_examples": [
+        "Contact"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "set-memory-archive",
+      "name": "记忆档案馆",
+      "summary": "存放可移植记忆与身份档案的封闭档案馆，借阅记录比记忆本身更可靠；每个档案员都有一份不该存在的副本。",
+      "tags": [
+        "档案馆",
+        "记忆",
+        "身份",
+        "副本"
+      ],
+      "genres": [
+        "科幻",
+        "悬疑",
+        "黑色电影",
+        "剧情"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:1884712",
+      "source_examples": [
+        "Dark City",
+        "Blade Runner"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "set-alien-derelict",
+      "name": "异形弃船",
+      "summary": "漂在航线边缘的废弃船，舱内温度比外面低，货舱里有一排不该孵化的样本；求救信号是它唯一还在工作的系统。",
+      "tags": [
+        "弃船",
+        "样本",
+        "孵化",
+        "求救"
+      ],
+      "genres": [
+        "科幻",
+        "恐怖",
+        "惊悚",
+        "冒险"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:23487440",
+      "source_examples": [
+        "Alien"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "set-orbital-debris",
+      "name": "轨道残骸带",
+      "summary": "行星环上的旧船按年代分层，捡废品的人比巡逻队更熟悉哪一层还在发信号；有些舱段不是废弃，只是还没轮到被打开。",
+      "tags": [
+        "残骸",
+        "轨道",
+        "分层",
+        "拾荒"
+      ],
+      "genres": [
+        "科幻",
+        "冒险",
+        "惊悚",
+        "剧情"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:23487440",
+      "source_examples": [
+        "Alien"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "set-lunar-relay",
+      "name": "月面中继站",
+      "summary": "月球背面的中继站，值班员和地球之间永远差几分钟延迟；站上多一个影子时，延迟正好够它藏起来。",
+      "tags": [
+        "月面",
+        "中继",
+        "延迟",
+        "孤立"
+      ],
+      "genres": [
+        "科幻",
+        "悬疑",
+        "惊悚",
+        "剧情"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:20348262",
+      "source_examples": [
+        "Moon"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "set-orbital-prison",
+      "name": "轨道监狱",
+      "summary": "废弃矿区改造的轨道监狱，囚犯按编号住舱，守卫比犯人更怕有人被单独留下；监控室里永远少一个屏幕。",
+      "tags": [
+        "监狱",
+        "轨道",
+        "编号",
+        "隔离"
+      ],
+      "genres": [
+        "科幻",
+        "恐怖",
+        "惊悚",
+        "剧情"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:213251",
+      "source_examples": [
+        "Alien³"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "set-wedding-hotel",
+      "name": "婚礼酒店",
+      "summary": "所有人穿着体面衣服，在同一个宴会厅里假装不认识彼此；后台比前台更像案发现场。",
+      "tags": [
+        "婚礼",
+        "宴会厅",
+        "旧关系",
+        "体面"
+      ],
+      "genres": [
+        "喜剧",
+        "爱情",
+        "都市",
+        "剧情"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:29267698",
+      "source_examples": [
+        "Bridesmaids"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "set-reality-show",
+      "name": "真人秀片场",
+      "summary": "镜头永远开着，嘉宾以为自己在演别人，导演在等他们演自己；剪辑室比舞台更像审判庭。",
+      "tags": [
+        "真人秀",
+        "镜头",
+        "剪辑",
+        "表演"
+      ],
+      "genres": [
+        "喜剧",
+        "科幻",
+        "剧情",
+        "悬疑"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:232711",
+      "source_examples": [
+        "The Truman Show"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "set-old-bookshop",
+      "name": "旧书店",
+      "summary": "书架按店主记忆排列，顾客要找的书总在另一个人手里；打烊后，柜台下面还压着一封没寄出的信。",
+      "tags": [
+        "旧书店",
+        "书信",
+        "记忆",
+        "城市"
+      ],
+      "genres": [
+        "爱情",
+        "喜剧",
+        "都市",
+        "剧情"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:204019",
+      "source_examples": [
+        "Notting Hill"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "set-train-platform",
+      "name": "站台",
+      "summary": "列车只停几分钟，送别的人比乘客更怕它准点；每一次关门都替两个人做决定。",
+      "tags": [
+        "站台",
+        "列车",
+        "送别",
+        "时间"
+      ],
+      "genres": [
+        "爱情",
+        "剧情",
+        "都市",
+        "公路"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:805053",
+      "source_examples": [
+        "Before Sunrise"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "set-trench",
+      "name": "战壕",
+      "summary": "泥水、沙袋和永远不够的担架；命令从后方下来，死人从前线上去。",
+      "tags": [
+        "战壕",
+        "泥水",
+        "担架",
+        "命令"
+      ],
+      "genres": [
+        "战争",
+        "历史",
+        "剧情",
+        "惊悚"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:23255",
+      "source_examples": [
+        "Paths of Glory"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "set-rail-town",
+      "name": "铁路镇",
+      "summary": "铁路修到哪，镇子就长到哪；车站、酒馆和棺材铺共用一条街。",
+      "tags": [
+        "铁路",
+        "车站",
+        "酒馆",
+        "西部"
+      ],
+      "genres": [
+        "西部",
+        "剧情",
+        "犯罪",
+        "冒险"
+      ],
+      "specificity": 3,
+      "source": "cmu-movie-summary:284676",
+      "source_examples": [
+        "Once Upon a Time in the West"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     }
   ]
 }

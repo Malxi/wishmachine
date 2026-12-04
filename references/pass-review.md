@@ -14,7 +14,8 @@ wishmachine book review --dir my-book --id P1-V1-C1 --check report.json # 回收
 
 审稿包里有：章节正文字数/段落数、六类问题各自的可执行问句、`style` 命中句、每段末句、可数候选。
 **审的人务必另起一个会话**——冷眼来自上下文隔离，不来自换模型。
-回收时 `quote` 必须与正文逐字一致（编造会被拒），六类没覆盖会被列出来。
+回收时 `chapter` 必须匹配当前章节；`quote` 至少 4 个字，且必须与 `paragraph` 指定段落里的正文逐字一致
+（编造会被拒），六类没覆盖会被列出来。
 
 ## 1. 搭配：这个动词能配这个名词吗
 
@@ -91,9 +92,11 @@ wishmachine book review --dir my-book --id P1-V1-C1 --check report.json # 回收
 结论：**工具报能枚举的，模型审要理解的，人判读起来对不对。三者不能互相替代。**
 尤其不要把"搭配对不对"交给模型 —— 它心里没有搭配词典，句子读着漂亮就放过。
 
-语料表示例随仓库带：`data/collocation/verb-object.json`（5,022 万字小说语料建的，13 KB）。
+语料表示例随 skill 包带：`data/collocation/verb-object.json`（5,022 万字小说语料建的，13 KB）。
 检查：`python3 tools/collocation_corpus.py check --table data/collocation/verb-object.json <章节文件>`。
-该动词常带什么词会一并打出来——所以即使误报，读一眼就能否掉。
+该脚本需要 Python 3 + jieba（`python3 -m pip install -r tools/requirements.txt`）；`tools/` 随包分发。
+该动词常带什么词会一并打出来——所以即使误报，读一眼就能否掉。表由特定语料构建，
+题材偏科、日常搭配覆盖不足，常带词列表只作提示，不是词典。
 
 另一个坑：嵌套 `codex exec` 在受限沙箱里会被拦（DNS/套接字 `Operation not permitted`），
 冷审要用**平台自己的独立子 agent**（全新上下文），不要靠嵌套进程。

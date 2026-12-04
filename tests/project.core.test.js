@@ -193,6 +193,18 @@ test('audit reports missing artifacts: unwritten is advisory, orphan recap block
   const pendingIds = before.targets.flatMap((target) => target.findings || []).map((item) => item.rule_id);
   assert.ok(pendingIds.includes('quality.chapter.unwritten'));
 
+  // Synthetic missing-artifact targets must honor audit's filters too.
+  const ignored = auditProject(project, { view: 'full', ignoreRules: ['quality.chapter.unwritten'] });
+  assert.ok(ignored.summary.ignored_rules['quality.chapter.unwritten'] >= 1);
+  assert.ok(!ignored.targets
+    .flatMap((target) => target.findings || [])
+    .some((item) => item.rule_id === 'quality.chapter.unwritten'));
+  const highOnly = auditProject(project, { view: 'full', minSeverity: 'high' });
+  assert.ok(highOnly.summary.medium >= before.summary.medium);
+  assert.ok(!highOnly.targets
+    .flatMap((target) => target.findings || [])
+    .some((item) => item.severity === 'medium'));
+
   const chapterId = projectStatus(project).chapters[0]?.id || 'P1-V1-C1';
   fs.mkdirSync(path.join(dir, 'chapters'), { recursive: true });
   fs.writeFileSync(path.join(dir, 'chapters', `${chapterId}.md`), longChapter());

@@ -53,6 +53,8 @@ const SUSPENSE = {
   packs: [
     { theme: 'suspense-room', premise: '密室里的第七个证人', motif: '罗阿诺克殖民地的消失', engine: '证据等级制度', resources: ['原始案卷', '口供副本'], scenarios: ['不在场证明', '证人翻供'], storylines: ['真相与伪证', '时间线'], location: '审讯室', faction: '刑侦队', equipment: '录音笔' },
     { theme: 'suspense-memory', premise: '记忆鉴定：被修改的目击', motif: '迪亚特洛夫山口的帐篷', engine: '记忆鉴定制度', resources: ['口供副本', '证物袋'], scenarios: ['第二具尸体', '密室钥匙'], storylines: ['受害者与替罪羊', '沉默的证人'], location: '停尸房', faction: '检察院', equipment: '测谎仪' },
+    { theme: 'suspense-missing', premise: '失踪者名单上的空行', engine: '媒体审判制度', resources: ['原始案卷', '监控硬盘'], scenarios: ['密室钥匙', '第二具尸体'], storylines: ['受害者与替罪羊', '时间线'], location: '档案室', faction: '检察院', equipment: '监控硬盘' },
+    { theme: 'suspense-perjury', premise: '伪证产业链', engine: '保释交易制度', resources: ['口供副本', '证物袋'], scenarios: ['证人翻供', '不在场证明'], storylines: ['真相与伪证', '沉默的证人'], location: '审讯室', faction: '辩方律所', equipment: '测谎仪' },
   ],
 };
 

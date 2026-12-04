@@ -39,25 +39,28 @@ archetype（谁） × engine（被什么推着走） × setting（在哪）
 ```
 
 `contradiction`、`cost`、`requires/forbids` 是组合有没有戏的关键；没有这几项，卡池就只是名词表。
+新增卡可带 `source_examples`（来源电影标题），用于人工核对来源；不保存摘要原文或人物名。
 
 ## 卡包
 
 | 包 | 内容 | 来源 |
 |---|---|---|
-| `archetypes.json` | 20 个角色原型 | CMU `tvtropes.clusters.txt` 归纳 + 本项目改写 |
-| `engines.json` | 14 个冲突引擎 | CMU 剧情摘要高频模式归纳 |
-| `settings.json` | 12 个场景/世界 | CMU 类型 + Gutenberg 公版小说空间 |
-| `twists.json` | 12 个转折 | CMU 剧情反转模式 |
-| `costs.json` | 10 种代价 | 公版小说/电影交易结构 |
-| `motifs.json` | 10 个母题 | Gutenberg 公版小说 + CMU |
+| `archetypes.json` | 37 个角色原型 | CMU `tvtropes.clusters.txt` 归纳 + 本项目改写；新增卡保留 `source_examples` 指向来源电影 |
+| `engines.json` | 39 个冲突引擎 | CMU `plot_summaries.txt` 的剧情模式归纳；新增卡保留来源电影 ID |
+| `settings.json` | 26 个场景/世界 | CMU 类型 + Gutenberg 公版小说空间；新增空间来自 CMU 剧情摘要 |
+| `twists.json` | 29 个转折 | CMU 剧情反转模式；新增反转来自 CMU 剧情摘要 |
+| `costs.json` | 17 种代价 | 公版小说/电影交易结构；新增代价来自 CMU 剧情摘要 |
+| `motifs.json` | 21 个母题 | Gutenberg 公版小说 + CMU；新增母题来自 CMU 剧情摘要 |
 | `genres.json` | 16 个类型画像 | CMU `movie.metadata.tsv` 类型计数 |
 
-数据来源与许可见 `data/cards/manifest.json`；不保存剧情摘要原文、人物名或小说段落。
+数据来源与许可见 `data/cards/manifest.json`；逐条来源、电影 ID、题材标签的 curation 边界与
+再分发说明见 `data/cards/SOURCES.md`。题材名来自 CMU metadata，但单张卡的 `genres` 是
+适用性标注，不保存剧情摘要原文、人物名或小说段落。
 
 ## CLI
 
 ```bash
-# 卡池体检
+# 卡池体检（含 genre_coverage、thin_genres、thin_genre_details：某题材在六个卡包中的可用数量、有空卡包的题材，以及具体缺哪个包）
 wishmachine ideas cards
 
 # 组合抽卡（默认 balanced，3 组）
@@ -70,14 +73,31 @@ wishmachine ideas draw --type combo --genre 悬疑 --strategy diverse --candidat
 wishmachine ideas draw --type combo --genre 科幻 --avoid arch-archivist,记忆
 ```
 
-每条结果包含 `logline`、`score`、`why`（各项分数）、`components`（六张原卡）、
-`sources`、`licenses`。`--save`/`--output` 与其他抽卡类型一致。
+每条结果包含 `logline`、`score`、`quality`（语义连贯性辅助分）、`why`（各项分数）、
+`components`（六张原卡）、`sources`、`licenses`。`--save`/`--output` 与其他抽卡类型一致。
 
 ## 打分
 
 默认权重：题材契合 0.25、矛盾 0.2、具体度 0.15、新颖度 0.2、凝聚力 0.2；
 `focused/diverse/wild/safe` 会改变权重。打分是确定性的，方便同一 seed 复现；
 它不是质量裁判，最终仍要 AI/人挑。
+
+## 世界包覆盖（worldpack）
+
+| 题材 | 世界包数量 |
+|---|---:|
+| 科幻 | 10 |
+| 修仙 | 6 |
+| 悬疑 | 4 |
+| 历史 | 4 |
+| 言情 | 4 |
+| 都市 | 4 |
+
+`worldpack` 的 `count` 超过可用数时会返回 `count.reduced`；`plotpack` 的请求数超过可用
+worldpack 时会返回 `plotpack.premise_reused`，不会静默复制 premise。
+
+> `动画` 是媒介标签，不是叙事题材；卡池不把动画标签强行加给所有卡。
+> 因此 `combo --genre 动画` 会触发 `combo.genre_fallback`，这是预期行为，不建议为它批量补卡。
 
 ## 怎么继续扩卡
 

@@ -7,321 +7,1256 @@
       "id": "arch-byronic-hero",
       "name": "拜伦式英雄",
       "summary": "被过去放逐的浪漫主义者，能力出众却认定自己不配得到安稳。",
-      "tags": ["孤独", "旧伤", "理想主义", "自我放逐"],
-      "genres": ["剧情", "爱情", "冒险", "奇幻"],
+      "tags": [
+        "孤独",
+        "旧伤",
+        "理想主义",
+        "自我放逐"
+      ],
+      "genres": [
+        "剧情",
+        "爱情",
+        "冒险",
+        "奇幻"
+      ],
       "want": "证明自己还能做成一件干净的事",
       "fear": "再一次把亲近的人拖进自己的旧账",
       "contradiction": "渴望被理解，却先用傲慢把所有人推开",
       "cost": "每次靠近别人，都要先暴露一段不愿提起的过去",
-      "requires": ["旧伤", "未完成的承诺"],
-      "forbids": ["完美无缺", "天生领袖"],
+      "requires": [
+        "旧伤",
+        "未完成的承诺"
+      ],
+      "forbids": [
+        "完美无缺",
+        "天生领袖"
+      ],
       "specificity": 3,
       "source": "cmu-tvtropes:byronic_hero",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "arch-archivist",
       "name": "档案员",
       "summary": "以记录对抗遗忘的人，相信只要账目对得上，世界就还没有彻底坏掉。",
-      "tags": ["秩序", "记忆", "官僚", "细节"],
-      "genres": ["悬疑", "科幻", "剧情", "历史"],
+      "tags": [
+        "秩序",
+        "记忆",
+        "官僚",
+        "细节"
+      ],
+      "genres": [
+        "悬疑",
+        "科幻",
+        "剧情",
+        "历史",
+        "反乌托邦"
+      ],
       "want": "把被抽走的那一页放回卷宗",
       "fear": "那一页写的是自己家人的名字",
       "contradiction": "替所有人保存真相，却不敢查自己家的旧案",
       "cost": "每核对一次，自己的记忆就少一小段",
-      "requires": ["档案系统", "缺页"],
-      "forbids": ["天选之子", "战力升级"],
+      "requires": [
+        "档案系统",
+        "缺页"
+      ],
+      "forbids": [
+        "天选之子",
+        "战力升级"
+      ],
       "specificity": 3,
       "source": "cmu-tvtropes:consummate_professional",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "arch-corrupt-executive",
       "name": "腐败高管",
       "summary": "把制度当成私人工具的人，擅长用体面和流程掩盖代价。",
-      "tags": ["权力", "资本", "体面", "操控"],
-      "genres": ["犯罪", "剧情", "惊悚", "职场"],
+      "tags": [
+        "权力",
+        "资本",
+        "体面",
+        "操控"
+      ],
+      "genres": [
+        "犯罪",
+        "剧情",
+        "惊悚",
+        "职场",
+        "反乌托邦"
+      ],
       "want": "把下一季度的数字做得无懈可击",
       "fear": "被自己制定的规则反噬",
       "contradiction": "最懂规则的人，最清楚规则救不了任何人",
       "cost": "每保住一次位置，就要交出一个替罪的人",
-      "requires": ["公司", "可替换的下属"],
-      "forbids": ["纯粹恶人", "无脑反派"],
+      "requires": [
+        "公司",
+        "可替换的下属"
+      ],
+      "forbids": [
+        "纯粹恶人",
+        "无脑反派"
+      ],
       "specificity": 2,
       "source": "cmu-tvtropes:corrupt_corporate_executive",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "arch-hardboiled-detective",
       "name": "硬汉侦探",
       "summary": "在烂透了的地方还坚持把案子查完的人，靠冷笑话和旧伤撑着自己。",
-      "tags": ["调查", "城市", "愤世", "底线"],
-      "genres": ["悬疑", "犯罪", "黑色电影", "剧情"],
+      "tags": [
+        "调查",
+        "城市",
+        "愤世",
+        "底线"
+      ],
+      "genres": [
+        "悬疑",
+        "犯罪",
+        "黑色电影",
+        "剧情"
+      ],
       "want": "在所有人放弃之后把真相挖出来",
       "fear": "发现自己也只是权力的一件工具",
       "contradiction": "不相信任何人，却总在为陌生人拼命",
       "cost": "每查深一层，就多一个不能回去的家",
-      "requires": ["城市", "腐败系统"],
-      "forbids": ["超能力", "完美记忆"],
+      "requires": [
+        "城市",
+        "腐败系统"
+      ],
+      "forbids": [
+        "超能力",
+        "完美记忆"
+      ],
       "specificity": 2,
       "source": "cmu-tvtropes:hardboiled_detective",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "arch-hitman-heart",
       "name": "有底线的杀手",
       "summary": "靠杀人为生，却给自己划了一条不能越过的线；那条线通常救不了任何人。",
-      "tags": ["暴力", "职业", "底线", "救赎"],
-      "genres": ["犯罪", "动作", "惊悚", "剧情"],
+      "tags": [
+        "暴力",
+        "职业",
+        "底线",
+        "救赎"
+      ],
+      "genres": [
+        "犯罪",
+        "动作",
+        "惊悚",
+        "剧情"
+      ],
       "want": "做完最后一票，然后消失",
       "fear": "最后一票会牵出一个自己杀过的人",
       "contradiction": "杀人时最冷静，救人的时候最笨拙",
       "cost": "每放过一个人，就要替对方承担一次追杀",
-      "requires": ["地下世界", "旧雇主"],
-      "forbids": ["滥杀", "无代价"],
+      "requires": [
+        "地下世界",
+        "旧雇主"
+      ],
+      "forbids": [
+        "滥杀",
+        "无代价"
+      ],
       "specificity": 2,
       "source": "cmu-tvtropes:hitman_with_a_heart",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "arch-loveable-rogue",
       "name": "讨喜的浪子",
       "summary": "嘴上没有一句真话，却总在关键时刻把最后一点好处让给别人。",
-      "tags": ["骗术", "魅力", "义气", "逃避"],
-      "genres": ["冒险", "喜剧", "犯罪", "爱情"],
+      "tags": [
+        "骗术",
+        "魅力",
+        "义气",
+        "逃避"
+      ],
+      "genres": [
+        "冒险",
+        "喜剧",
+        "犯罪",
+        "爱情"
+      ],
       "want": "赢下这一局，最好不用付账",
       "fear": "被看穿自己其实一无所有",
       "contradiction": "最会让人相信自己，最不相信自己值得被留下",
       "cost": "每次说谎都要记住新的版本，直到分不清哪个是自己",
-      "requires": ["骗局", "搭档"],
-      "forbids": ["道德完人", "天生忠诚"],
+      "requires": [
+        "骗局",
+        "搭档"
+      ],
+      "forbids": [
+        "道德完人",
+        "天生忠诚"
+      ],
       "specificity": 2,
       "source": "cmu-tvtropes:loveable_rogue",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "arch-sword-master",
       "name": "剑术宗师",
       "summary": "把一生押在一门手艺上的人，技艺越纯熟，越不知道拿它做什么。",
-      "tags": ["技艺", "师徒", "旧时代", "克制"],
-      "genres": ["武侠", "动作", "历史", "奇幻"],
+      "tags": [
+        "技艺",
+        "师徒",
+        "旧时代",
+        "克制"
+      ],
+      "genres": [
+        "武侠",
+        "动作",
+        "历史",
+        "奇幻"
+      ],
       "want": "找一个配得上自己最后一剑的对手",
       "fear": "自己守护的规矩早就没有人记得",
       "contradiction": "最强的杀招，是为了让某个人不必再杀",
       "cost": "每教一个徒弟，就可能亲手埋一个",
-      "requires": ["师门", "旧规矩"],
-      "forbids": ["升级打怪", "无敌"],
+      "requires": [
+        "师门",
+        "旧规矩"
+      ],
+      "forbids": [
+        "升级打怪",
+        "无敌"
+      ],
       "specificity": 3,
       "source": "cmu-tvtropes:master_swordsman",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "arch-father-commander",
       "name": "父辈指挥官",
       "summary": "把手下当孩子护着，也把他们的命当成可以计算的数字。",
-      "tags": ["责任", "军队", "父权", "牺牲"],
-      "genres": ["战争", "科幻", "动作", "剧情"],
+      "tags": [
+        "责任",
+        "军队",
+        "父权",
+        "牺牲"
+      ],
+      "genres": [
+        "战争",
+        "科幻",
+        "动作",
+        "剧情",
+        "反乌托邦"
+      ],
       "want": "把活着的人带回去",
       "fear": "自己已经分不清保护和控制",
       "contradiction": "最舍不得牺牲任何人，却每天都要决定谁去送死",
       "cost": "每救一个人，就要把另一个人留在后面",
-      "requires": ["队伍", "战争"],
-      "forbids": ["冷血", "无责任感"],
+      "requires": [
+        "队伍",
+        "战争"
+      ],
+      "forbids": [
+        "冷血",
+        "无责任感"
+      ],
       "specificity": 2,
       "source": "cmu-tvtropes:father_to_his_men",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "arch-final-girl",
       "name": "最后的幸存者",
       "summary": "不是最强的人，却因为一个具体的小习惯活到最后。",
-      "tags": ["生存", "恐惧", "普通人", "韧性"],
-      "genres": ["恐怖", "惊悚", "末日", "悬疑"],
+      "tags": [
+        "生存",
+        "恐惧",
+        "普通人",
+        "韧性"
+      ],
+      "genres": [
+        "恐怖",
+        "惊悚",
+        "末日",
+        "悬疑"
+      ],
       "want": "活到天亮，并把发生过的事说出去",
       "fear": "没有人相信她，或者她自己也记错了",
       "contradiction": "最害怕的人，最后只有她敢回头",
       "cost": "每活过一次，就少一个能证明她不是疯子的证人",
-      "requires": ["封闭空间", "追杀者"],
-      "forbids": ["天生战士", "无敌"],
+      "requires": [
+        "封闭空间",
+        "追杀者"
+      ],
+      "forbids": [
+        "天生战士",
+        "无敌"
+      ],
       "specificity": 3,
       "source": "cmu-tvtropes:final_girl",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "arch-gentleman-thief",
       "name": "绅士盗贼",
       "summary": "偷东西有品位，偷完还替失主整理现场；他偷的往往不是钱。",
-      "tags": ["盗窃", "品味", "伪装", "旧世界"],
-      "genres": ["犯罪", "悬疑", "冒险", "历史"],
+      "tags": [
+        "盗窃",
+        "品味",
+        "伪装",
+        "旧世界"
+      ],
+      "genres": [
+        "犯罪",
+        "悬疑",
+        "冒险",
+        "历史"
+      ],
       "want": "偷回一件被权力藏起来的东西",
       "fear": "那件东西其实早就被自己毁掉了",
       "contradiction": "最讲规矩的人，做的是最不规矩的事",
       "cost": "每偷一次，都要留下一件自己的东西做抵押",
-      "requires": ["上流社会", "收藏品"],
-      "forbids": ["暴力狂", "无计划"],
+      "requires": [
+        "上流社会",
+        "收藏品"
+      ],
+      "forbids": [
+        "暴力狂",
+        "无计划"
+      ],
       "specificity": 2,
       "source": "cmu-tvtropes:gentleman_thief",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "arch-grumpy-old-man",
       "name": "暴躁老人",
       "summary": "嘴上把所有人骂走，家里却留着别人十年前落下的东西。",
-      "tags": ["孤独", "旧时代", "嘴硬", "社区"],
-      "genres": ["剧情", "喜剧", "家庭", "成长"],
+      "tags": [
+        "孤独",
+        "旧时代",
+        "嘴硬",
+        "社区"
+      ],
+      "genres": [
+        "剧情",
+        "喜剧",
+        "家庭",
+        "成长"
+      ],
       "want": "让所有人别来烦他",
       "fear": "自己真的被所有人忘掉",
       "contradiction": "最会赶人走的人，最怕最后一个走的是自己",
       "cost": "每帮一次别人，就要承认自己还在乎",
-      "requires": ["社区", "旧房子"],
-      "forbids": ["全知导师", "慈祥"],
+      "requires": [
+        "社区",
+        "旧房子"
+      ],
+      "forbids": [
+        "全知导师",
+        "慈祥"
+      ],
       "specificity": 3,
       "source": "cmu-tvtropes:grumpy_old_man",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "arch-heartbroken-badass",
       "name": "心碎的强者",
       "summary": "把失去的人变成一身本事，却始终没学会怎么再相信别人。",
-      "tags": ["失去", "复仇", "克制", "旧爱"],
-      "genres": ["动作", "犯罪", "爱情", "剧情"],
+      "tags": [
+        "失去",
+        "复仇",
+        "克制",
+        "旧爱"
+      ],
+      "genres": [
+        "动作",
+        "犯罪",
+        "爱情",
+        "剧情"
+      ],
       "want": "把害死那个人的东西亲手结束",
       "fear": "报完仇之后自己什么也不剩",
       "contradiction": "最恨暴力的人，最擅长使用暴力",
       "cost": "每用一次旧本事，就更像当年害死她的人",
-      "requires": ["旧爱", "仇人"],
-      "forbids": ["轻松复仇", "无痛"],
+      "requires": [
+        "旧爱",
+        "仇人"
+      ],
+      "forbids": [
+        "轻松复仇",
+        "无痛"
+      ],
       "specificity": 2,
       "source": "cmu-tvtropes:heartbroken_badass",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "arch-trickster",
       "name": "诡计者",
       "summary": "不站任何一边，只负责让所有自以为稳赢的人出错。",
-      "tags": ["骗局", "混乱", "观察", "边界"],
-      "genres": ["悬疑", "犯罪", "喜剧", "奇幻"],
+      "tags": [
+        "骗局",
+        "混乱",
+        "观察",
+        "边界"
+      ],
+      "genres": [
+        "悬疑",
+        "犯罪",
+        "喜剧",
+        "奇幻"
+      ],
       "want": "看权力在最后一刻自己绊倒",
       "fear": "自己其实只是另一个人的棋子",
       "contradiction": "最会操控别人的人，最讨厌被安排",
       "cost": "每骗一次，就少一个可以相信的人",
-      "requires": ["权力结构", "秘密"],
-      "forbids": ["忠诚", "直线目标"],
+      "requires": [
+        "权力结构",
+        "秘密"
+      ],
+      "forbids": [
+        "忠诚",
+        "直线目标"
+      ],
       "specificity": 2,
       "source": "cmu-tvtropes:trickster",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "arch-retired-outlaw",
       "name": "退隐亡命徒",
       "summary": "已经洗手的人，被一件旧事逼回原来的路；他比谁都清楚回去就出不来。",
-      "tags": ["西部", "过去", "家庭", "暴力"],
-      "genres": ["西部", "犯罪", "动作", "剧情"],
+      "tags": [
+        "西部",
+        "过去",
+        "家庭",
+        "暴力"
+      ],
+      "genres": [
+        "西部",
+        "犯罪",
+        "动作",
+        "剧情"
+      ],
       "want": "把这次的事平掉，然后继续消失",
       "fear": "家人看见自己原来的样子",
       "contradiction": "最想安静的人，解决事情只能用最不安静的办法",
       "cost": "每开一次枪，就离家更远一步",
-      "requires": ["边境", "旧同伙"],
-      "forbids": ["主动称霸", "享受暴力"],
+      "requires": [
+        "边境",
+        "旧同伙"
+      ],
+      "forbids": [
+        "主动称霸",
+        "享受暴力"
+      ],
       "specificity": 2,
       "source": "cmu-tvtropes:retired_outlaw",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "arch-young-gun",
       "name": "少年枪手",
       "summary": "把模仿当成天赋的年轻人，第一次真正开枪才发现传说都是别人编的。",
-      "tags": ["成长", "模仿", "冲动", "师徒"],
-      "genres": ["西部", "动作", "成长", "剧情"],
+      "tags": [
+        "成长",
+        "模仿",
+        "冲动",
+        "师徒"
+      ],
+      "genres": [
+        "西部",
+        "动作",
+        "成长",
+        "剧情"
+      ],
       "want": "证明自己配得上那个名字",
       "fear": "自己只是别人故事里的影子",
       "contradiction": "最想被当成大人，做事却最像孩子",
       "cost": "每赢一次，就离自己想成为的人更远",
-      "requires": ["传说", "导师"],
-      "forbids": ["天生高手", "无代价成长"],
+      "requires": [
+        "传说",
+        "导师"
+      ],
+      "forbids": [
+        "天生高手",
+        "无代价成长"
+      ],
       "specificity": 2,
       "source": "cmu-tvtropes:young_gun",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "arch-flawed-professional",
       "name": "有污点的专业人士",
       "summary": "手艺过硬，但职业生涯里有一件事不能提；越专业，越擅长替自己开脱。",
-      "tags": ["职业", "秘密", "责任", "程序"],
-      "genres": ["剧情", "惊悚", "职场", "犯罪"],
+      "tags": [
+        "职业",
+        "秘密",
+        "责任",
+        "程序"
+      ],
+      "genres": [
+        "剧情",
+        "惊悚",
+        "职场",
+        "犯罪"
+      ],
       "want": "把手上的事做对一次",
       "fear": "被问到那件不能提的事",
       "contradiction": "最相信程序的人，靠一次违规才活到今天",
       "cost": "每守一次规矩，就要让一个无辜的人承担后果",
-      "requires": ["行业", "旧事故"],
-      "forbids": ["纯洁无瑕", "全知"],
+      "requires": [
+        "行业",
+        "旧事故"
+      ],
+      "forbids": [
+        "纯洁无瑕",
+        "全知"
+      ],
       "specificity": 3,
       "source": "cmu-tvtropes:consummate_professional",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "arch-loyal-sidekick",
       "name": "忠诚副手",
       "summary": "永远站在主角身后的人，直到发现自己也有一个不能让步的底线。",
-      "tags": ["忠诚", "搭档", "边界", "成长"],
-      "genres": ["冒险", "动作", "剧情", "战争"],
+      "tags": [
+        "忠诚",
+        "搭档",
+        "边界",
+        "成长"
+      ],
+      "genres": [
+        "冒险",
+        "动作",
+        "剧情",
+        "战争"
+      ],
       "want": "让主角活着完成那件事",
       "fear": "主角成功之后不再需要自己",
       "contradiction": "最愿意牺牲的人，最怕被当成理所当然",
       "cost": "每退让一次，就少一次说真话的机会",
-      "requires": ["主角", "共同目标"],
-      "forbids": ["工具人", "无自我"],
+      "requires": [
+        "主角",
+        "共同目标"
+      ],
+      "forbids": [
+        "工具人",
+        "无自我"
+      ],
       "specificity": 2,
       "source": "cmu-tvtropes:bromantic_foil",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "arch-manipulative-charmer",
       "name": "操纵型魅力者",
       "summary": "能让任何人说出秘密的人，自己却从不留下可查的痕迹。",
-      "tags": ["魅力", "操控", "秘密", "表演"],
-      "genres": ["悬疑", "犯罪", "爱情", "剧情"],
+      "tags": [
+        "魅力",
+        "操控",
+        "秘密",
+        "表演"
+      ],
+      "genres": [
+        "悬疑",
+        "犯罪",
+        "爱情",
+        "剧情"
+      ],
       "want": "让局面按自己写好的剧本走",
       "fear": "有人看见自己卸妆后的样子",
       "contradiction": "最懂别人想要什么，最不知道自己想要什么",
       "cost": "每演好一个角色，就离真实的自己更远",
-      "requires": ["社交场", "秘密"],
-      "forbids": ["真诚", "无计划"],
+      "requires": [
+        "社交场",
+        "秘密"
+      ],
+      "forbids": [
+        "真诚",
+        "无计划"
+      ],
       "specificity": 2,
       "source": "cmu-tvtropes:charmer",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "arch-true-believer",
       "name": "理想主义者",
       "summary": "相信规则可以变好的人；现实会一次次告诉他，规则只会换一种方式吃人。",
-      "tags": ["理想", "改革", "天真", "代价"],
-      "genres": ["剧情", "政治", "历史", "职场"],
+      "tags": [
+        "理想",
+        "改革",
+        "天真",
+        "代价"
+      ],
+      "genres": [
+        "剧情",
+        "政治",
+        "历史",
+        "职场",
+        "反乌托邦"
+      ],
       "want": "在制度内部撬开一个例外",
       "fear": "例外最后只救了自己",
       "contradiction": "最相信制度的人，最后往往要亲手破坏它",
       "cost": "每争取一次，就要和原来的同伴划清一次界限",
-      "requires": ["制度", "不公"],
-      "forbids": ["愤世嫉俗", "天生反派"],
+      "requires": [
+        "制度",
+        "不公"
+      ],
+      "forbids": [
+        "愤世嫉俗",
+        "天生反派"
+      ],
       "specificity": 2,
       "source": "cmu-tvtropes:the_chief",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     },
     {
       "id": "arch-self-made",
       "name": "白手起家者",
       "summary": "从底层爬上来的人，最怕别人提起自己原来的名字。",
-      "tags": ["阶层", "野心", "羞耻", "家族"],
-      "genres": ["剧情", "职场", "历史", "家庭"],
+      "tags": [
+        "阶层",
+        "野心",
+        "羞耻",
+        "家族"
+      ],
+      "genres": [
+        "剧情",
+        "职场",
+        "历史",
+        "家庭"
+      ],
       "want": "让下一代不用再解释自己从哪里来",
       "fear": "自己骨子里还是那个被看不起的人",
       "contradiction": "最恨旧秩序的人，成功后最先复制旧秩序",
       "cost": "每往上走一步，就要和过去划清一次界限",
-      "requires": ["阶层差", "旧身份"],
-      "forbids": ["天生贵族", "无欲望"],
+      "requires": [
+        "阶层差",
+        "旧身份"
+      ],
+      "forbids": [
+        "天生贵族",
+        "无欲望"
+      ],
       "specificity": 2,
       "source": "cmu-tvtropes:self_made_man",
-      "license": "CC BY-SA 4.0 (derived from CMU Movie Summary Corpus)"
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "arch-bounty-hunter",
+      "name": "赏金猎人",
+      "summary": "把追捕当职业的人，靠合同和编号确认目标；他追的每个人都在提醒他自己也可能被标价。",
+      "tags": [
+        "追捕",
+        "职业",
+        "编号",
+        "边界"
+      ],
+      "genres": [
+        "科幻",
+        "犯罪",
+        "动作",
+        "悬疑"
+      ],
+      "want": "按合同把目标带回，不节外生枝",
+      "fear": "目标说出自己的编号或过去",
+      "contradiction": "最擅长辨认别人是不是人，却不敢确认自己是不是",
+      "cost": "每完成一单，就多一条无法撤销的追捕记录",
+      "requires": [
+        "合同",
+        "目标档案"
+      ],
+      "forbids": [
+        "无偿正义",
+        "天选之子"
+      ],
+      "specificity": 3,
+      "source": "cmu-tvtropes:bounty_hunter",
+      "source_examples": [
+        "Blade Runner",
+        "The Chronicles of Riddick"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "arch-junkie-prophet",
+      "name": "预知成瘾者",
+      "summary": "靠药物或接口看见下一秒的人，预知越准，越分不清自己看见的是未来还是愿望。",
+      "tags": [
+        "预知",
+        "成瘾",
+        "片段",
+        "代价"
+      ],
+      "genres": [
+        "科幻",
+        "悬疑",
+        "惊悚",
+        "剧情"
+      ],
+      "want": "把看见的那一幕改掉",
+      "fear": "那一幕里自己就是原因",
+      "contradiction": "能看见未来，却戒不掉证实它的冲动",
+      "cost": "每次预知都烧掉一段当下",
+      "requires": [
+        "预知媒介",
+        "未发生的画面"
+      ],
+      "forbids": [
+        "全知全能",
+        "免费预知"
+      ],
+      "specificity": 3,
+      "source": "cmu-tvtropes:junkie_prophet",
+      "source_examples": [
+        "Minority Report",
+        "Push"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "arch-playful-hacker",
+      "name": "顽皮黑客",
+      "summary": "把系统当游乐场的人，喜欢用玩笑试探边界；他改的每一行都在替别人开门。",
+      "tags": [
+        "系统",
+        "玩笑",
+        "越权",
+        "好奇心"
+      ],
+      "genres": [
+        "科幻",
+        "犯罪",
+        "惊悚",
+        "喜剧"
+      ],
+      "want": "证明那道门其实不存在",
+      "fear": "自己只是系统留出的一个测试账号",
+      "contradiction": "最会破解别人，最不会退出自己的局",
+      "cost": "每次越权都留下一个能被反向追踪的玩笑",
+      "requires": [
+        "网络或系统",
+        "漏洞"
+      ],
+      "forbids": [
+        "无代价入侵",
+        "纯工具人"
+      ],
+      "specificity": 3,
+      "source": "cmu-tvtropes:playful_hacker",
+      "source_examples": [
+        "Tron",
+        "WarGames",
+        "Serenity"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "arch-absent-minded-professor",
+      "name": "迷糊教授",
+      "summary": "把危险实验当日常的人，能解决大问题，却记不住眼前人的名字；成果越有用，越没人敢让他负责。",
+      "tags": [
+        "实验",
+        "天才",
+        "健忘",
+        "责任"
+      ],
+      "genres": [
+        "科幻",
+        "喜剧",
+        "剧情",
+        "惊悚"
+      ],
+      "want": "把实验做完，最好不用解释",
+      "fear": "自己的发明已经替自己做了决定",
+      "contradiction": "能算清所有参数，算不清自己造成了什么",
+      "cost": "每推进一项研究，就欠下一个具体的人",
+      "requires": [
+        "实验室",
+        "未完成的装置"
+      ],
+      "forbids": [
+        "全知",
+        "无后果发明"
+      ],
+      "specificity": 3,
+      "source": "cmu-tvtropes:absent_minded_professor",
+      "source_examples": [
+        "Flubber",
+        "Stargate",
+        "Them!"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "arch-gadgeteer-genius",
+      "name": "装置天才",
+      "summary": "用随手拼出的装置解决问题的人，装置越巧，越像在替使用者做选择。",
+      "tags": [
+        "装置",
+        "即兴",
+        "工程",
+        "副作用"
+      ],
+      "genres": [
+        "科幻",
+        "冒险",
+        "动作",
+        "喜剧"
+      ],
+      "want": "用一件新装置把死局撬开",
+      "fear": "装置成功，但代价落在别人身上",
+      "contradiction": "最会造工具，最不相信工具",
+      "cost": "每用一次装置，就要拆掉一件旧东西",
+      "requires": [
+        "零件",
+        "现场"
+      ],
+      "forbids": [
+        "魔法",
+        "无限资源"
+      ],
+      "specificity": 2,
+      "source": "cmu-tvtropes:gadgeteer_genius",
+      "source_examples": [
+        "Star Wars Episode I: The Phantom Menace",
+        "Meet the Robinsons"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "arch-crazy-survivalist",
+      "name": "末日偏执者",
+      "summary": "为最坏情况活了一辈子的人，囤积、设陷阱、怀疑所有人；他往往是对的，但这让他更难被救。",
+      "tags": [
+        "末日",
+        "偏执",
+        "囤积",
+        "生存"
+      ],
+      "genres": [
+        "科幻",
+        "灾难",
+        "惊悚",
+        "剧情"
+      ],
+      "want": "证明自己的准备不是白费",
+      "fear": "最后发现只有自己活下来",
+      "contradiction": "靠不信任活下来，却需要信任才能继续",
+      "cost": "每多设一道防线，就少一个能进来的人",
+      "requires": [
+        "末日或封锁",
+        "物资"
+      ],
+      "forbids": [
+        "无忧无虑",
+        "无代价生存"
+      ],
+      "specificity": 3,
+      "source": "cmu-tvtropes:crazy_survivalist",
+      "source_examples": [
+        "War of the Worlds",
+        "The Book of Eli"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "arch-pupil-turned-evil",
+      "name": "堕落学徒",
+      "summary": "被最好的老师教出来的人，最后用老师教的东西反对老师；他相信自己在完成未竟的课程。",
+      "tags": [
+        "师承",
+        "背叛",
+        "理念",
+        "继承"
+      ],
+      "genres": [
+        "科幻",
+        "奇幻",
+        "剧情",
+        "动作"
+      ],
+      "want": "证明老师的规则错了",
+      "fear": "自己只是重复老师的老路",
+      "contradiction": "最恨老师，最像老师",
+      "cost": "每赢一次，就多一条和老师一样的痕迹",
+      "requires": [
+        "师承",
+        "被推翻的规则"
+      ],
+      "forbids": [
+        "纯恶",
+        "无师承"
+      ],
+      "specificity": 3,
+      "source": "cmu-tvtropes:pupil_turned_to_evil",
+      "source_examples": [
+        "Star Wars Episode II: Attack of the Clones"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "arch-egomaniac-hunter",
+      "name": "自大猎手",
+      "summary": "把猎杀当荣誉的人，追求值得的对手；他越尊重猎物，越不能承认自己只是猎场的一部分。",
+      "tags": [
+        "猎杀",
+        "荣誉",
+        "自负",
+        "对手"
+      ],
+      "genres": [
+        "科幻",
+        "动作",
+        "惊悚",
+        "冒险"
+      ],
+      "want": "找到一个配得上自己的猎物",
+      "fear": "自己才是被放出来的诱饵",
+      "contradiction": "最懂猎物的价值，最不肯承认猎物的痛苦",
+      "cost": "每放过一个对手，就要用更大的猎物补上",
+      "requires": [
+        "猎场",
+        "猎物"
+      ],
+      "forbids": [
+        "无差别屠杀",
+        "无敌"
+      ],
+      "specificity": 3,
+      "source": "cmu-tvtropes:egomaniac_hunter",
+      "source_examples": [
+        "Predator",
+        "Predator 2"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "arch-tranquil-fury",
+      "name": "冷面复仇者",
+      "summary": "表面平静、内里烧着旧账的人，用流程和礼貌压住暴力；越接近目标，越像一个空壳。",
+      "tags": [
+        "克制",
+        "复仇",
+        "旧伤",
+        "暴力"
+      ],
+      "genres": [
+        "科幻",
+        "动作",
+        "惊悚",
+        "剧情"
+      ],
+      "want": "把该还的那一笔收回来",
+      "fear": "收完之后自己什么都不剩",
+      "contradiction": "最恨失控，最依赖那点失控活着",
+      "cost": "每压住一次，下一次更难停",
+      "requires": [
+        "旧账",
+        "目标"
+      ],
+      "forbids": [
+        "话痨",
+        "无代价复仇"
+      ],
+      "specificity": 3,
+      "source": "cmu-tvtropes:tranquil_fury",
+      "source_examples": [
+        "Equilibrium"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "arch-broken-bird",
+      "name": "破碎之人",
+      "summary": "被旧伤拆散过一次的人，靠一个具体的人把自己拼回日常；越接近恢复，越害怕对方离开。",
+      "tags": [
+        "创伤",
+        "脆弱",
+        "依附",
+        "恢复"
+      ],
+      "genres": [
+        "科幻",
+        "剧情",
+        "悬疑",
+        "惊悚"
+      ],
+      "want": "找一个人替自己把碎片拼回去",
+      "fear": "拼好之后还是原来那个人吗",
+      "contradiction": "最需要被照顾，最会先把照顾者推开",
+      "cost": "每次依赖别人，就多一块无法收回的自我",
+      "requires": [
+        "创伤",
+        "庇护者"
+      ],
+      "forbids": [
+        "无痛痊愈",
+        "纯工具人"
+      ],
+      "specificity": 3,
+      "source": "cmu-tvtropes:broken_bird",
+      "source_examples": [
+        "The Invisible"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "arch-cultured-badass",
+      "name": "有文化的狠人",
+      "summary": "把暴力整理成一套规矩和仪式的人，越讲究体面，越容易用体面把代价盖过去。",
+      "tags": [
+        "克制",
+        "文化",
+        "暴力",
+        "准则"
+      ],
+      "genres": [
+        "科幻",
+        "动作",
+        "惊悚",
+        "剧情"
+      ],
+      "want": "用一套自己的规矩把暴力变成仪式",
+      "fear": "规矩只是给暴力找的借口",
+      "contradiction": "最讲究体面，最擅长用体面掩盖暴力",
+      "cost": "每守一次规矩，就多一个不能破例的例外",
+      "requires": [
+        "旧规矩",
+        "对手"
+      ],
+      "forbids": [
+        "莽夫",
+        "无原则暴力"
+      ],
+      "specificity": 3,
+      "source": "cmu-tvtropes:cultured_badass",
+      "source_examples": [
+        "Equilibrium",
+        "The League of Extraordinary Gentlemen"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "arch-eccentric-mentor",
+      "name": "古怪导师",
+      "summary": "用谜语和危险示范教人的人，学生越接近出师，越发现导师自己也没想明白代价。",
+      "tags": [
+        "师承",
+        "谜语",
+        "试炼",
+        "代价"
+      ],
+      "genres": [
+        "科幻",
+        "奇幻",
+        "冒险",
+        "剧情"
+      ],
+      "want": "把最后一个学生教到能替自己收尾",
+      "fear": "学生学会了方法，却没学会为什么停手",
+      "contradiction": "最会教人独立，最怕学生真的离开",
+      "cost": "每教一个学生，就多一个能推翻自己的传人",
+      "requires": [
+        "师承",
+        "试炼"
+      ],
+      "forbids": [
+        "全知导师",
+        "免费答案"
+      ],
+      "specificity": 3,
+      "source": "cmu-tvtropes:eccentric_mentor",
+      "source_examples": [
+        "Star Wars Episode V: The Empire Strikes Back",
+        "Willow"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "arch-loser-protagonist",
+      "name": "失败者主角",
+      "summary": "总在人生最低处接住机会的人，越想证明自己不是笑柄，越容易先把场面弄成笑话。",
+      "tags": [
+        "低谷",
+        "自尊",
+        "机会",
+        "自嘲"
+      ],
+      "genres": [
+        "喜剧",
+        "剧情",
+        "爱情",
+        "都市"
+      ],
+      "want": "证明自己不是别人嘴里的笑话",
+      "fear": "自己真的只是一个笑话",
+      "contradiction": "越想被认真对待，越容易做出可笑的事",
+      "cost": "每次翻身都先把自己变成笑话",
+      "requires": [
+        "低谷",
+        "一次机会"
+      ],
+      "forbids": [
+        "天选之子",
+        "无敌"
+      ],
+      "specificity": 3,
+      "source": "cmu-tvtropes:loser_protagonist",
+      "source_examples": [
+        "Paul Blart: Mall Cop",
+        "School of Rock"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "arch-stupid-crooks",
+      "name": "笨贼",
+      "summary": "把犯罪当成一份普通工作的人，计划里每个环节都漏风，却总被推去执行最关键的一步。",
+      "tags": [
+        "犯罪",
+        "笨拙",
+        "同伙",
+        "计划"
+      ],
+      "genres": [
+        "喜剧",
+        "犯罪",
+        "动作",
+        "悬疑"
+      ],
+      "want": "干完这一票就收手",
+      "fear": "计划里只有自己是外人",
+      "contradiction": "最不擅长计划，却总被推去执行最关键的一步",
+      "cost": "每补一个漏洞，就多一个同伙知道真相",
+      "requires": [
+        "漏洞计划",
+        "同伙"
+      ],
+      "forbids": [
+        "高智商犯罪",
+        "无代价"
+      ],
+      "specificity": 3,
+      "source": "cmu-tvtropes:stupid_crooks",
+      "source_examples": [
+        "Snatch",
+        "Fargo"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "arch-ditz",
+      "name": "迷糊甜心",
+      "summary": "靠装傻和好运穿过麻烦的人，最会逗笑别人，也最怕别人只记得她的笑话。",
+      "tags": [
+        "误会",
+        "社交",
+        "自嘲",
+        "好运"
+      ],
+      "genres": [
+        "喜剧",
+        "爱情",
+        "都市",
+        "剧情"
+      ],
+      "want": "把今天过得像没有明天",
+      "fear": "别人只记得她的笑话",
+      "contradiction": "最会逗笑别人，最怕被当成笑话",
+      "cost": "每次装傻过关，就少一个认真听她说话的人",
+      "requires": [
+        "误会",
+        "社交场"
+      ],
+      "forbids": [
+        "全知",
+        "苦大仇深"
+      ],
+      "specificity": 2,
+      "source": "cmu-tvtropes:ditz",
+      "source_examples": [
+        "Clueless",
+        "Mr. Bean's Holiday"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "arch-fastest-gun",
+      "name": "快枪手",
+      "summary": "靠出手速度活着的人，越有名，越知道下一次决斗不会给自己留退路。",
+      "tags": [
+        "决斗",
+        "名声",
+        "速度",
+        "旧西部"
+      ],
+      "genres": [
+        "西部",
+        "动作",
+        "剧情",
+        "冒险"
+      ],
+      "want": "在还有人记得自己之前离开这片地方",
+      "fear": "下一个挑战者比自己更年轻、更不在乎命",
+      "contradiction": "最不想杀人，却只能靠杀人证明自己还能活",
+      "cost": "每赢一次决斗，就多一个必须提防的姓名",
+      "requires": [
+        "决斗",
+        "名声"
+      ],
+      "forbids": [
+        "无敌",
+        "无代价"
+      ],
+      "specificity": 3,
+      "source": "cmu-tvtropes:fastest_gun_in_the_west",
+      "source_examples": [
+        "The Good, the Bad and the Ugly",
+        "Unforgiven"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
+    },
+    {
+      "id": "arch-officer-gentleman",
+      "name": "旧派军官",
+      "summary": "把战争当成一门有规矩的手艺的人，越守规矩，越发现规矩只保护写命令的人。",
+      "tags": [
+        "军纪",
+        "旧派",
+        "责任",
+        "命令"
+      ],
+      "genres": [
+        "战争",
+        "历史",
+        "剧情",
+        "动作"
+      ],
+      "want": "把手下的人完整带回",
+      "fear": "自己遵守的命令从一开始就是错的",
+      "contradiction": "最相信军纪，最清楚军纪救不了前线的人",
+      "cost": "每执行一次命令，就要少一个能带回去的兵",
+      "requires": [
+        "军队",
+        "命令"
+      ],
+      "forbids": [
+        "莽夫",
+        "无代价"
+      ],
+      "specificity": 3,
+      "source": "cmu-tvtropes:officer_and_a_gentleman",
+      "source_examples": [
+        "Paths of Glory",
+        "The Big Red One"
+      ],
+      "license": "CC BY-SA 3.0 US (derived from CMU Movie Summary Corpus)"
     }
   ]
 }

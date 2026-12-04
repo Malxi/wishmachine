@@ -201,9 +201,9 @@ wishmachine audit --dir <project> --profile style --view summary
 - ❌ 她数了一遍。六垄。又数了一遍，还是六垄。
   ✅ 她扫了一眼，有六条田垄。
 
-## 5b. 四类反复出现的句子病（悬疑题材实测，同 seed 两轮复现）
+## 5b. 反复出现的句子病（悬疑题材实测，同 seed 两轮复现）
 
-这四类在两次独立生成里都出现，也都在 `check --profile style` 的命中项里。规则是"删"或"限量"，
+下面这些在两次独立生成里都出现，也都在 `check --profile style` 的命中项里。规则是"删"或"限量"，
 不要靠"写得更文学"来解决。
 
 ### ① 段尾判断句（`paragraph_uplift`）
@@ -271,11 +271,11 @@ wishmachine audit --dir <project> --profile style --view summary
 
 - 指标和样本冲突时，**先怀疑阈值**；不许为了指标改样本，更不许绕开"带禁字的"经典段落。
 - 样本唯一的硬约束是**禁止整句搬运**——学句式呼吸和段落收束方式，不是搬句子、不是搬一份词语清单。
-- 同理适用于 §5b 四类：命中只说明密度，不说明那句话坏。动手前先问一句"它替代了什么吗"。
+- 同理适用于 §5b 各条：命中只说明密度，不说明那句话坏。动手前先问一句"它替代了什么吗"。
 
 ### ⑥ 机制与设定不许用比喻和生造词交付
 
-§5b 前五条管句子病，这一条管**信息交付**。实测：一章 style 95 分、四类句子病全零，仍然出现下面六种
+§5b 前五条管句子病，这一条管**信息交付**。实测：一章 style 95 分、句子病全零，仍然出现下面六种
 “看不懂”的句子——指标测不出来，只有人读才发现。
 
 自检方法：把这句话单独拿给不知道设定的人看，他能不能说出“谁做了什么、看见什么、后果是什么”？
@@ -333,7 +333,8 @@ wishmachine audit --dir <project> --profile style --view summary
 ## 6. 腔调抽卡（stylepack）与改写 pass
 
 `ideas draw --type stylepack --genre <题材> --seed N` 抽一张叙述腔调卡：voice / register / rhythm /
-imagery / advance + 公版 sample_ids，外加两样**可校验**的东西。验收脚本：
+imagery / advance + 公版 sample_ids，外加两样**可校验**的东西。验收脚本（Python 3，只用标准库，
+`tools/` 随包分发）：
 `python3 tools/check_stylepack.py <章节.md> <stylepack.json>`。
 
 **一稿就该达标的（实测可行）：**

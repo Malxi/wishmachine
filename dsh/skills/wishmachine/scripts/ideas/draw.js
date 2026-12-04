@@ -116,13 +116,25 @@ function drawWorldpackResults(context) {
 }
 
 function drawPlotpackResults(context) {
-  const { options, count, seed } = context;
+  const { options, count, seed, warningSink } = context;
+  const world = drawIdeas({ ...options, type: 'worldpack', count, seed });
+  const worlds = world.results;
   const plots = [];
   for (let index = 0; index < count; index += 1) {
-    const world = drawIdeas({ ...options, type: 'worldpack', count: 1, seed: seed + index });
-    const plot = buildPlotpack(world.results[0], seed + index, index);
+    const base = worlds[index % worlds.length];
+    const plot = buildPlotpack(base, seed + index, index, Math.floor(index / worlds.length));
     plot.genre = String(options.genre || '');
     plots.push(plot);
+  }
+  const uniquePremises = new Set(plots.map((plot) => plot.premise?.title).filter(Boolean)).size;
+  if (uniquePremises < count) {
+    addWarning(warningSink, {
+      code: 'plotpack.premise_reused',
+      severity: 'info',
+      message: `plotpack count ${count} only covers ${uniquePremises} unique worldpack premises for this genre`,
+      requested: count,
+      available: uniquePremises,
+    });
   }
   return { results: plots, castMeta: null };
 }
@@ -183,18 +195,36 @@ function drawByType(type, context) {
   if (type === 'plotpack') return drawPlotpackResults(context);
   if (type === 'outlinepack') return drawOutlinepackResults(context);
   if (type === 'combo') {
-    const { options, seed, count } = context;
-    return {
-      results: drawCombos({
-        genre: options.genre || '',
-        seed,
-        count,
-        strategy: options.strategy || 'balanced',
-        candidates: options.candidates,
-        avoid: options.avoid,
-      }),
-      castMeta: null,
-    };
+    const { options, seed, count, warningSink } = context;
+    const results = drawCombos({
+      genre: options.genre || '',
+      seed,
+      count,
+      strategy: options.strategy || 'balanced',
+      candidates: options.candidates,
+      avoid: options.avoid,
+    });
+    const fallbackPacks = results.fallbackPacks || [];
+    if (fallbackPacks.length > 0) {
+      addWarning(warningSink, {
+        code: 'combo.genre_fallback',
+        severity: 'info',
+        message: `genre ${options.genre} has no cards in: ${fallbackPacks.join(', ')}; using unfiltered cards`,
+        packs: fallbackPacks,
+        suggestion: `add cards tagged ${options.genre} to these packs`,
+      });
+    }
+    const lowQuality = results.filter((item) => Number(item.quality) < 0.5);
+    if (lowQuality.length > 0) {
+      addWarning(warningSink, {
+        code: 'combo.low_quality',
+        severity: 'info',
+        message: `${lowQuality.length} combo(s) fall below quality 0.5; inspect before using`,
+        threshold: 0.5,
+        ids: lowQuality.map((item) => item.id),
+      });
+    }
+    return { results, castMeta: null, fallbackPacks };
   }
   if (type === 'stylepack') {
     const { rng, seed, count, deck, options, warningSink } = context;
@@ -217,7 +247,8 @@ function drawByType(type, context) {
 
 function buildDrawResult(type, context, drawn) {
   const { options, seed, deck, warningSink, count } = context;
-  const { results, castMeta } = drawn;
+  const { results, castMeta, fallbackPacks = [] } = drawn;
+  const deckLabel = type === 'combo' ? 'combo' : deck.name;
   if (results.length < count) {
     addWarning(warningSink, {
       code: 'count.reduced',
@@ -233,7 +264,7 @@ function buildDrawResult(type, context, drawn) {
     query: {
       type,
       genre: options.genre || '',
-      deck: deck.name,
+      deck: deckLabel,
       count: results.length,
       seed,
       source: options.source || '',
@@ -247,9 +278,10 @@ function buildDrawResult(type, context, drawn) {
     results,
     meta: {
       genre: options.genre || '',
-      deck: deck.name,
+      deck: deckLabel,
       mode: type,
       seed,
+      fallback_packs: fallbackPacks,
       warnings: warningSink.warnings,
       warning_details: warningSink.warningDetails,
       cast: castMeta,
@@ -280,7 +312,7 @@ export function drawIdeas(options = {}) {
   const rng = mulberry32(hashSeed(`${seed}:${type}:${options.genre || ''}`));
   const requestedGenre = String(options.genre || '').trim();
   const matchedDeck = selectDeck(requestedGenre);
-  if (requestedGenre && !matchedDeck) {
+  if (requestedGenre && !matchedDeck && type !== 'combo') {
     addWarning(warningSink, {
       code: 'genre.fallback',
       severity: 'warning',

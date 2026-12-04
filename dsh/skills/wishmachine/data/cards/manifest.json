@@ -4,21 +4,21 @@
   "version": "0.1.0",
   "description": "组合抽卡用的结构化卡池：JSON 存数据，JS 引擎负责过滤、组合、打分和排序。",
   "packs": [
-    { "name": "archetypes", "file": "archetypes.json", "count": 20, "role": "角色原型" },
-    { "name": "engines", "file": "engines.json", "count": 14, "role": "冲突引擎" },
-    { "name": "settings", "file": "settings.json", "count": 12, "role": "场景/世界" },
-    { "name": "twists", "file": "twists.json", "count": 12, "role": "转折" },
-    { "name": "costs", "file": "costs.json", "count": 10, "role": "代价" },
-    { "name": "motifs", "file": "motifs.json", "count": 10, "role": "母题" },
+    { "name": "archetypes", "file": "archetypes.json", "count": 37, "role": "角色原型" },
+    { "name": "engines", "file": "engines.json", "count": 39, "role": "冲突引擎" },
+    { "name": "settings", "file": "settings.json", "count": 26, "role": "场景/世界" },
+    { "name": "twists", "file": "twists.json", "count": 29, "role": "转折" },
+    { "name": "costs", "file": "costs.json", "count": 17, "role": "代价" },
+    { "name": "motifs", "file": "motifs.json", "count": 21, "role": "母题" },
     { "name": "genres", "file": "genres.json", "count": 16, "role": "类型画像" }
   ],
   "sources": [
     {
       "name": "CMU Movie Summary Corpus",
       "url": "https://www.cs.cmu.edu/~ark/personas/",
-      "license": "CC BY-SA 4.0",
-      "used_for": "类型统计、tvtropes 人物类型、剧情摘要模式",
-      "note": "只保存归纳后的结构化字段，不保存原始摘要或人物名。"
+      "license": "CC BY-SA 3.0 US",
+      "used_for": "类型统计、tvtropes 人物类型、剧情摘要模式；本版新增原型/引擎来自 tvtropes.clusters.txt 与 plot_summaries.txt",
+      "note": "只保存归纳后的结构化字段；新增卡用 source_examples 记录来源电影标题，不保存人物名或摘要原文。"
     },
     {
       "name": "Project Gutenberg",
@@ -43,5 +43,5 @@
     }
   ],
   "license": "数据卡按各自 source/license 字段；引擎与手写卡为 MIT。",
-  "generated_at": "2026-11-14"
+  "generated_at": "2026-11-22"
 }

@@ -119,6 +119,28 @@ const PACKS = [
     faction: '符师行会',
     equipment: '替身纸人',
   },
+  {
+    theme: 'tribulation',
+    premise: '渡劫与名额',
+    engine: '渡劫名额引擎',
+    resources: ['渡劫名额', '替身纸人'],
+    scenarios: ['渡劫替名', '清册之夜'],
+    storylines: ['空名案', '宗门清册'],
+    location: '沉剑谷',
+    faction: '悬名宗掌册堂',
+    equipment: '渡劫名额',
+  },
+  {
+    theme: 'gateboard',
+    premise: '山门与旧榜',
+    engine: '宗门榜文引擎',
+    resources: ['真名玉册', '本命血墨'],
+    scenarios: ['旧剑主归来', '清册之夜'],
+    storylines: ['旧脉归名', '我是谁的名字'],
+    location: '山门·旧榜墙',
+    faction: '藏册阁',
+    equipment: '照命册残页',
+  },
 ];
 
 const ARCHETYPES = [

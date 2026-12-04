@@ -5,6 +5,50 @@
 格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
+## [Unreleased]
+
+### Added
+
+- `book review`：出审稿包、投喂文本和报告校验；`quote` 必须逐字命中指定段落，六类未覆盖会列出。
+- `tools/`：风格卡验收、搭配候选、语料共现工具随 skill 包分发；补 `requirements.txt` 和用法说明。
+- 场景卡（目标/阻碍/代价）：按题材选择刑侦或中性卡池，避免修仙/言情大纲继承现代刑侦词汇。
+- `stylepack`：叙述腔调抽卡，带节奏区间与意象白名单/黑名单；补 `check_stylepack.py`。
+- 语料共现：`data/collocation/verb-object.json` 与 `collocation_corpus.py`，定位为人工提示而非自动判定。
+- 卡池从 94 张扩到 185 张：新增人类来源 archetypes / engines / settings / twists / costs / motifs，
+  记录 `source`、`source_examples` 和 license；新增 [data/cards/SOURCES.md](data/cards/SOURCES.md)。
+- 新增 13 张喜剧专用卡（失败者主角、笨贼、迷糊甜心、误会连锁、婚礼搅局、荒唐劫案等）和
+  16 张爱情专用卡（初遇错过、假戏真做、旧情复燃、误读信号、告白失败、慢热靠近等）。
+- 新增 6 张战争/西部卡（快枪手、旧派军官、决斗对峙、围城、战壕、铁路镇），并补齐两题材的场景/代价/母题覆盖。
+- 全部主要叙事题材都有六个卡包覆盖；只剩动画仍为空，因为它更像媒介而非叙事题材。
+- `npm run pack:workbuddy`：生成最多三级路径的 WorkBuddy 上传包，自动扁平化 scripts/data 并改写导入。
+- 抽卡多样性：候选池扩容、按卡包复用上限、概念重叠惩罚、原型/引擎配对惩罚，10 张科幻组合可达到
+  六个维度全唯一，并保持 title 唯一。
+- combo logline 扩展为 7 种句式，按组合序号确定性轮换；事件型引擎避开“只是一条规矩”模板。
+- combo title 加入 setting 鉴别位；船类引擎与非船 setting 组合会降权。
+- combo 评分增加 `collision` 第二层语义冲突指标和 `quality` 辅助分；`quality < 0.5` 在候选足够时过滤，
+  否则返回 `combo.low_quality` warning；同分时按 quality 排序。
+- `combo.genre_fallback` 改为单条 warning，带 `packs` / `suggestion`；`meta.fallback_packs` 随 JSON 输出保留。
+- combo 不再对动作/喜剧等非 deck 题材误报 `genre.fallback`；`query.deck` / `meta.deck` 标记为 `combo`。
+- `ideas cards --stats` 增加 `genre_coverage`、`thin_genres`、`thin_genre_details`。
+- 科幻 worldpack 3 → 10、悬疑 2 → 4、历史 2 → 4、修仙 4 → 6、都市 2 → 4。
+- `plotpack` 重复 premise 时轮换 storyline/scenario，危机 beat 使用 escalation；超过可用 premise 时返回
+  带 `requested` / `available` 的 `plotpack.premise_reused` warning。
+- 修正历史匠营、都市家族信托、科幻声纹护照三个 pack 的 storyline/scenario 绑定。
+
+### Changed
+
+- `audit` 现在会报告缺失/未写 artifact；orphan recap 为 blocking，未写章节为 advisory。
+- `book write` 的 chapter stats 只统计正文段落，与 `book review` 的段落编号对齐。
+- `outlinepack` 的 `--chapters-per-volume` / `--chapters` 下限从 3 放宽到 1，并修正 `query` 中的默认值误导。
+- CMU 派生卡许可统一为 `CC BY-SA 3.0 US`；WorkBuddy 描述和 examples 按发布要求调整。
+
+### Fixed
+
+- Windows 下 `check` usage 错误的 `fix_command` 测试不再写死 POSIX 路径。
+- `book review` 拒绝错章节、过短引文和段外引文，补 CLI 契约测试。
+- `audit --ignore/--min-severity` 现在覆盖 synthetic missing-artifact findings。
+- 修正共现表文档中与随包数据不符的“常带词”描述，并说明精度边界。
+
 ## [0.8.0] - 2026-11-15
 
 ### Added

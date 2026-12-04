@@ -37,6 +37,27 @@ test('outlinepack expands plot beats into chapters and a draft outline', () => {
   assert.deepEqual(validateOutline(pack.draft_outline, { structure: {} }), []);
 });
 
+test('outlinepack honors a requested 2-chapter volume instead of silently clamping to 3', () => {
+  const draw = drawCached({
+    type: 'outlinepack', genre: '科幻', count: 1, seed: 7,
+    volumes: 1, chaptersPerVolume: 2, scenes: 3, targetChars: 3000,
+  });
+  const outline = draw.results[0];
+  assert.equal(draw.query.chapters_per_volume, 2);
+  assert.equal(draw.query.chapters, null, 'unspecified --chapters must not be reported as the default 10');
+  assert.equal(outline.chapters.length, 2);
+  assert.deepEqual(outline.chapters.map((chapter) => chapter.id), ['P1-V1-C1', 'P1-V1-C2']);
+  assert.equal(outline.chapter_config.chapters_per_volume, 2);
+  assert.equal(outline.chapter_config.chapters, 2);
+
+  const byChapters = drawCached({
+    type: 'outlinepack', genre: '科幻', count: 1, seed: 8,
+    chapters: 2, scenes: 3, targetChars: 3000,
+  }).results[0];
+  assert.equal(byChapters.chapters.length, 2);
+  assert.equal(byChapters.chapter_config.chapters_per_volume, 2);
+});
+
 test('outlinepack expands into multiple volumes', () => {
   const outline = drawCached({
     type: 'outlinepack', genre: '修仙', count: 1, seed: 42,

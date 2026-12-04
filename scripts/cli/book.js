@@ -135,7 +135,14 @@ function runBookReview(args, flags) {
     fs.writeFileSync(packetFile, JSON.stringify(packet, null, 2), 'utf8');
     const reportFile = path.join(project.dir, '.review', `${id}.report.json`);
     if (wantPrompt) {
-      console.log(reviewPrompt({ packetFile, reportFile, chapterId: id }));
+      print({
+        ok: true,
+        action: 'review',
+        chapter: id,
+        packet_file: packetFile,
+        report_file: reportFile,
+        prompt: reviewPrompt({ packetFile, reportFile, chapterId: id }),
+      });
       return EXIT_OK;
     }
     print({ ok: true, action: 'review', chapter: id, packet_file: packetFile, report_file: reportFile });
@@ -165,7 +172,7 @@ async function runBook(args, flags) {
   const sub = args[0];
   const handler = sub ? BOOK_HANDLERS.get(sub) : undefined;
   if (!handler) {
-    usageFail(`unknown book subcommand: ${sub || '(none)'}`, 'subcommands: init|status|registry|read|write');
+    usageFail(`unknown book subcommand: ${sub || '(none)'}`, 'subcommands: init|status|registry|read|write|review');
     return EXIT_ERROR;
   }
   return handler(args, flags);
